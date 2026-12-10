@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,7 +55,7 @@
 :root{
   --plum:#4a2040;--plumdk:#35172e;--plumlt:#7a4060;
   --gold:#b8965a;--goldlt:#d4aa6a;
-  --cream:#faf7f3;--soft:#f0e8df;--muted:#e0d5cb;
+  --cream:#ffffff;--soft:#f6f2ee;--muted:#e0d5cb;--hair:#ece6e0;
   --dark:#1a0e16;--mid:#6b5460;--ghost:#9e8490;
 }
 body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);min-height:100vh;}
@@ -124,15 +123,25 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
 .label-unlimited{background:var(--soft);color:var(--mid);}
 
 /* Filter bar */
-#filter-bar{background:#fff;border-bottom:1px solid var(--muted);padding:0 20px;display:flex;gap:6px;overflow-x:auto;align-items:center;height:44px;}
-.filter-tag{border-radius:20px;padding:3px 13px;cursor:pointer;font-size:11.5px;white-space:nowrap;font-family:'DM Sans',sans-serif;transition:all .15s;border:1px solid var(--muted);background:none;color:var(--ghost);}
+#tag-filter-side .tagside-head{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ghost);margin-bottom:12px;}
+#tag-filter-list{display:flex;flex-wrap:wrap;gap:6px;}
+.filter-tag{border-radius:20px;padding:4px 13px;cursor:pointer;font-size:12px;white-space:nowrap;font-family:'DM Sans',sans-serif;transition:all .15s;border:1px solid var(--hair);background:none;color:var(--mid);}
+.filter-tag:hover{border-color:var(--plum);color:var(--plum);}
 .filter-tag.active{background:var(--plum);color:#fff;border-color:var(--plum);}
+#tag-filter-mobile{display:none;padding:12px 0 4px;}
+#tag-filter-select{width:100%;border:1px solid var(--hair);border-radius:20px;padding:9px 14px;font-family:'DM Sans',sans-serif;font-size:13px;background:#fff;color:var(--mid);outline:none;}
 
 /* Layout */
-#feed-layout{max-width:1120px;margin:0 auto;padding:24px 16px;display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:stretch;}
+#feed-layout{max-width:1060px;margin:0 auto;padding:8px 16px 60px;display:grid;grid-template-columns:1fr 260px;gap:36px;align-items:stretch;}
+#search-bar-inner{max-width:1060px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:1fr 260px;gap:36px;}
+#search-bar-inner>input{grid-column:1;}
+#search-bar-inner>button{right:calc(260px + 36px + 28px);}
 @media(max-width:1024px){
-  #feed-layout{grid-template-columns:1fr;padding:16px 12px;}
-  #sidebar{display:none;}
+  #feed-layout{grid-template-columns:1fr;padding:8px 12px 50px;}
+  #search-bar-inner{grid-template-columns:1fr;padding:0 12px;}
+  #search-bar-inner>button{right:24px;}
+  #feed-layout>#sidebar{display:none;}
+  #tag-filter-mobile{display:block;}
   .topbar-member-count{display:none;}
   #topbar{padding:0 12px;}
   .topbar-brand{font-size:18px;}
@@ -143,9 +152,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
 }
 
 /* Composer */
-#composer{background:#fff;border-radius:12px;padding:18px 20px;border:1px solid var(--muted);margin-bottom:20px;box-shadow:0 2px 12px rgba(92,45,78,.05);}
+#composer{background:#fff;border:none;border-bottom:1px solid var(--hair);border-radius:0;padding:18px 4px;margin-bottom:0;box-shadow:none;}
 .composer-row{display:flex;gap:10px;}
-.composer-row textarea{flex:1;resize:none;border:1px solid var(--muted);border-radius:10px;padding:10px 14px;font-family:'DM Sans',sans-serif;font-size:14px;background:var(--soft);color:var(--dark);outline:none;line-height:1.65;transition:border-color .2s;overflow:hidden;}
+.composer-row textarea{flex:1;resize:none;border:1px solid var(--hair);border-radius:10px;padding:10px 14px;font-family:'DM Sans',sans-serif;font-size:14px;background:var(--soft);color:var(--dark);outline:none;line-height:1.65;transition:border-color .2s;overflow:hidden;}
 .composer-row textarea:focus{border-color:var(--plum);}
 .composer-extras{margin-top:12px;padding-left:50px;display:flex;flex-direction:column;gap:8px;}
 .composer-extras-row{display:flex;gap:8px;flex-wrap:wrap;}
@@ -158,35 +167,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
 .pending-notice{background:#fff8ee;border:1px solid rgba(184,150,90,.35);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:var(--mid);display:flex;align-items:center;gap:8px;}
 
 /* Post card */
-.post-card{background:transparent;border:none;border-radius:0;border-bottom:1px solid var(--muted);padding:18px 4px 14px;margin-bottom:0;box-shadow:none;animation:fadeUp .3s ease both;}
-.post-card.full{border-bottom:none;}
-.thread-row{display:flex;gap:12px;align-items:stretch;}
-.thread-avatar-col{display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:42px;}
-.thread-line{width:2px;flex:1;min-height:0;background:var(--muted);margin-top:8px;border-radius:1px;}
-.thread-main{flex:1;min-width:0;}
-.thread-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-.post-points{font-size:10px;color:var(--gold);font-family:'DM Sans',sans-serif;margin-top:1px;}
-.reply-more{border:none;background:none;cursor:pointer;font-size:13px;color:var(--ghost);font-family:'DM Sans',sans-serif;padding:8px 0 2px;}
-.reply-more:hover{color:var(--plum);}
-.mention{color:var(--plum);font-weight:600;}
-.mention-menu{position:absolute;z-index:200;background:#fff;border:1px solid var(--muted);border-radius:10px;box-shadow:0 6px 24px rgba(92,45,78,.16);max-height:220px;overflow-y:auto;min-width:200px;}
-.mention-item{display:flex;flex-direction:column;gap:1px;padding:8px 12px;cursor:pointer;font-family:'DM Sans',sans-serif;}
-.mention-item.active,.mention-item:hover{background:var(--soft);}
-.mi-name{font-size:13px;font-weight:600;color:var(--plum);}
-.mi-title{font-size:11px;color:var(--ghost);}
-.bell-wrap{position:relative;display:flex;align-items:center;}
-.bell-btn{border:none;background:none;cursor:pointer;padding:4px;line-height:0;color:var(--plum);position:relative;}
-.bell-badge{position:absolute;top:-3px;right:-3px;background:#c0392b;color:#fff;border-radius:10px;font-size:10px;min-width:16px;height:16px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-family:'DM Sans',sans-serif;}
-.notif-panel{position:absolute;right:0;top:34px;width:300px;max-height:360px;overflow-y:auto;background:#fff;border:1px solid var(--muted);border-radius:12px;box-shadow:0 8px 30px rgba(92,45,78,.16);z-index:200;}
-.notif-item{padding:10px 14px;border-bottom:1px solid var(--muted);cursor:pointer;font-size:13px;color:var(--dark);line-height:1.5;}
-.notif-item:last-child{border-bottom:none;}
-.notif-item.unread{background:var(--soft);}
-.notif-who{font-family:'DM Sans',sans-serif;font-weight:700;color:var(--plum);}
-.notif-when{font-size:11px;color:var(--ghost);}
-.notif-empty{padding:18px 14px;font-size:13px;color:var(--ghost);text-align:center;}
-.thread-wrap{max-width:720px;margin:0 auto;padding:0 16px 40px;}
-.post-card.highlighted{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,150,90,0.2);animation:fadeUp .3s ease both;}
-.post-card.pinned{border-color:var(--plum);border-width:2px;}
+.post-card{background:#fff;border:none;border-bottom:1px solid var(--hair);border-radius:0;padding:20px 4px;margin-bottom:0;box-shadow:none;animation:fadeUp .3s ease both;}
+.post-card.highlighted{background:#fffaf0;box-shadow:none;animation:fadeUp .3s ease both;}
+.post-card.pinned{border-left:2px solid var(--plum);padding-left:16px;}
 .pin-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--plum);font-family:'DM Sans',sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;opacity:0.7;}
 .pin-btn{border:none;background:none;cursor:pointer;font-size:12px;color:var(--ghost);padding:4px 6px;font-family:'DM Sans',sans-serif;transition:color .15s;}
 .pin-btn:hover{color:var(--plum);}
@@ -199,15 +182,15 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
 .post-author-labels{display:flex;flex-wrap:wrap;gap:2px;margin-top:3px;}
 .post-time{font-size:11px;color:var(--ghost);}
 .post-body{font-size:15px;line-height:1.75;color:var(--dark);white-space:pre-wrap;margin-bottom:14px;}
-.post-image{border-radius:8px;overflow:hidden;margin-bottom:14px;border:1px solid var(--muted);}
+.post-image{border-radius:10px;overflow:hidden;margin-bottom:14px;border:1px solid var(--hair);}
 .post-image img{width:100%;display:block;max-height:420px;object-fit:cover;}
-.post-embed{border-radius:8px;overflow:hidden;margin-bottom:14px;border:1px solid var(--muted);}
+.post-embed{border-radius:10px;overflow:hidden;margin-bottom:14px;border:1px solid var(--hair);}
 .post-embed iframe{width:100%;display:block;border:none;}
 .post-embed-spotify{border-radius:8px;overflow:hidden;margin-bottom:14px;}
 .post-tag{display:inline-block;background:var(--soft);color:var(--mid);border:none;border-radius:20px;padding:2px 10px;font-size:10.5px;margin-bottom:12px;}
-.post-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;border-top:none;padding-top:4px;margin-left:-9px;}
+.post-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;border-top:none;padding-top:2px;margin-left:-9px;}
 .reaction-btn{border:1px solid transparent;background:none;cursor:pointer;padding:4px 9px;display:flex;align-items:center;gap:4px;color:var(--ghost);font-size:13px;font-family:'DM Sans',sans-serif;transition:all .15s;border-radius:20px;}
-.reaction-btn:hover{background:var(--soft);border-color:var(--muted);}
+.reaction-btn:hover{background:var(--soft);border-color:var(--hair);}
 .reaction-btn .emoji{font-size:16px;}
 .reaction-btn.reacted-heart{border-color:#e8a0b0;background:#fff0f4;color:#c0304a;}
 .reaction-btn.reacted-laugh{border-color:#f0d080;background:#fffbe8;color:#a07800;}
@@ -219,7 +202,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
 .delete-btn:hover{color:#c0392b;}
 
 /* Comments */
-.comments-section{margin-top:8px;border-top:none;padding-top:4px;}
+.comments-section{margin-top:14px;border-top:1px solid var(--hair);padding-top:14px;}
 .comment-item{margin-top:10px;display:flex;gap:8px;}
 .comment-item.reply{margin-left:34px;}
 .comment-body{flex:1;background:var(--soft);border-radius:10px;padding:8px 12px;}
@@ -241,9 +224,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
 .empty-state p{font-family:'DM Sans',sans-serif;font-weight:500;font-size:15px;color:var(--plum);opacity:.4;}
 
 /* Sidebar */
-#sidebar{display:block;}
-.sidebar-sticky{display:flex;flex-direction:column;gap:16px;position:sticky;top:80px;}
-.sidebar-card{background:#fff;border-radius:12px;border:1px solid var(--muted);overflow:hidden;box-shadow:0 2px 12px rgba(92,45,78,.05);}
+#sidebar{display:block;border-left:1px solid var(--hair);padding-left:28px;}
+.sidebar-sticky{display:flex;flex-direction:column;gap:16px;position:sticky;top:24px;}
+.sidebar-card{background:#fff;border-radius:12px;border:1px solid var(--hair);overflow:hidden;box-shadow:none;}
 .sidebar-card-header{background:var(--plum);padding:13px 18px;font-family:'DM Sans',sans-serif;font-weight:600;color:var(--cream);font-size:13px;letter-spacing:.1em;text-transform:uppercase;}
 .sidebar-card-body{padding:14px 16px;}
 
@@ -280,14 +263,14 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
 .unlimited-conv-item:last-child{border-bottom:none;}
 .unlimited-conv-item:not(.disabled):hover .unlimited-conv-title{color:var(--gold);}
 .unlimited-conv-item.disabled{opacity:.45;cursor:default;}
-.unlimited-conv-sq{width:48px;height:48px;border-radius:8px;flex-shrink:0;background:var(--plum);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;line-height:1;}
+.unlimited-conv-img{width:48px;height:48px;border-radius:8px;object-fit:cover;border:1px solid var(--muted);flex-shrink:0;background:var(--soft);}
 .unlimited-conv-info{flex:1;min-width:0;}
 .unlimited-conv-title{font-family:'DM Sans',sans-serif;font-weight:600;color:var(--plum);font-size:13px;line-height:1.35;transition:color .15s;}
 .unlimited-conv-pw{font-size:11px;color:var(--gold);margin-top:3px;}
 .unlimited-conv-pw.pending{color:var(--ghost);font-style:italic;}
 
 /* Unlimited tab view */
-#unlimited-view{max-width:520px;margin:0 auto;padding:40px 16px 60px;}
+#unlimited-view,#freebies-view{max-width:520px;margin:0 auto;padding:40px 16px 60px;}
 .unlimited-gate{background:#fff;border-radius:12px;border:1px solid var(--muted);padding:32px 28px;box-shadow:0 2px 12px rgba(92,45,78,.05);text-align:center;}
 .unlimited-gate h2{font-family:'Libre Bodoni',serif;color:var(--plum);font-size:24px;margin-bottom:8px;}
 .unlimited-gate-sub{font-size:14px;color:var(--mid);line-height:1.6;margin-bottom:22px;}
@@ -313,19 +296,6 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
 .pod-link:hover{text-decoration:underline;}
 .sidebar-more{display:block;text-align:center;font-size:12px;color:var(--gold);text-decoration:none;margin-top:10px;font-family:'DM Sans',sans-serif;font-weight:500;}
 .sidebar-more:hover{text-decoration:underline;}
-
-/* Cornerstone Partners */
-.partner-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--muted);align-items:flex-start;}
-.partner-item:last-child{border-bottom:none;padding-bottom:0;}
-.partner-photo{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1px solid var(--muted);flex-shrink:0;}
-.partner-info{flex:1;min-width:0;}
-.partner-name{font-family:'DM Sans',sans-serif;font-weight:700;color:var(--plum);font-size:14px;}
-.partner-role{font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;font-weight:500;margin:2px 0 6px;display:block;}
-.partner-title{font-family:'DM Sans',sans-serif;font-weight:600;color:var(--dark);font-size:13px;line-height:1.4;text-decoration:none;display:block;margin-bottom:4px;}
-.partner-title:hover{color:var(--plum);}
-.partner-dek{font-size:12px;color:var(--mid);line-height:1.55;margin-bottom:6px;display:block;}
-.partner-link{font-size:11px;color:var(--gold);text-decoration:none;font-weight:500;}
-.partner-link:hover{text-decoration:underline;}
 
 /* Mod */
 #mod-view{min-height:100vh;background:var(--cream);}
@@ -379,26 +349,27 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
 
 
 /* ══ MASTHEAD ══ */
-#dwc-mast{background:#fff;border-bottom:3px solid var(--plum);}
+#dwc-mast{background:#fff;}
 
-.mast-util{background:#fff;border-bottom:1px solid var(--muted);}
+.mast-util{background:#fff;border-bottom:1px solid var(--hair);}
 .mast-util-inner{max-width:1120px;margin:0 auto;padding:3px 20px;min-height:30px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;row-gap:3px;}
-.mast-tagline{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500;white-space:nowrap;}
-.mast-util-right{display:flex;align-items:center;gap:12px;}
+.mast-util-right{display:flex;align-items:center;gap:12px;margin-left:auto;}
 .mast-members{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ghost);white-space:nowrap;}
 .mast-members b{font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;color:var(--plum);letter-spacing:.02em;}
 
 .mast-logo-row{background:#fff;}
-.mast-logo-inner{max-width:1120px;margin:0 auto;padding:10px 20px 8px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;row-gap:6px;}
-.mast-logo{display:flex;align-items:center;gap:12px;min-width:0;}
-.mast-word{font-family:'Libre Bodoni',serif;font-weight:700;font-size:38px;line-height:.9;letter-spacing:.06em;color:var(--plum);text-transform:uppercase;text-decoration:none;}
+.mast-logo-inner{max-width:1120px;margin:0 auto;padding:20px 20px 14px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;row-gap:10px;}
+.mast-logo{display:flex;align-items:flex-end;gap:14px;min-width:0;}
+.mast-logo-stack{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;}
+.mast-wordtag{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--plum);white-space:nowrap;}
+.mast-word{font-family:'Libre Bodoni',serif;font-weight:700;font-size:56px;line-height:1;letter-spacing:.12em;color:#320f2c;text-transform:uppercase;text-decoration:none;display:block;}
 .mast-word:hover{color:var(--plumlt);}
-.mast-sep{width:1px;height:24px;background:var(--muted);}
-.mast-section{font-size:15px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);}
+.mast-sep{width:1px;height:26px;background:var(--muted);margin-bottom:6px;}
+.mast-section{font-size:16px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;}
 .mast-actions{display:flex;align-items:center;gap:12px;margin-left:auto;}
 .mast-profile{display:flex;align-items:center;gap:10px;}
 .mast-profile-text{display:flex;align-items:baseline;gap:8px;line-height:1.3;}
-.mast-logo-right{display:flex;align-items:center;gap:12px;margin-left:auto;}
+.mast-logo-right{display:flex;align-items:center;gap:12px;margin-left:auto;padding-bottom:4px;}
 .mast-push{display:inline-flex;align-items:center;height:28px;max-height:28px;overflow:hidden;}
 .mast-profile-name{font-size:13px;font-weight:600;color:var(--plum);}
 .mast-profile-title{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);}
@@ -408,14 +379,14 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
 .mast-btn-solid:hover{background:var(--plumlt);border-color:var(--plumlt);}
 .mast-guest{max-width:1120px;margin:0 auto;padding:0 20px 8px;font-size:11px;letter-spacing:.06em;color:var(--ghost);}
 
-.mast-nav{background:var(--plumdk);}
-.mast-nav-inner{max-width:1120px;margin:0 auto;padding:0 20px 4px;display:flex;align-items:stretch;gap:0;overflow-x:auto;scrollbar-width:none;}
+.mast-nav{background:#fff;border-top:1px solid var(--hair);border-bottom:3px solid var(--plum);}
+.mast-nav-inner{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;align-items:stretch;gap:0;overflow-x:auto;scrollbar-width:none;}
 .mast-nav-inner::-webkit-scrollbar{display:none;}
-.mast-nav-inner a{flex-shrink:0;display:flex;align-items:center;padding:8px 14px 6px;font-size:13px;font-weight:500;letter-spacing:.02em;white-space:nowrap;text-decoration:none;background:none;color:#fff;border:none;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;}
+.mast-nav-inner a{flex-shrink:0;display:flex;align-items:center;height:52px;padding:0 18px;font-size:14px;font-weight:600;letter-spacing:.01em;white-space:nowrap;text-decoration:none;background:none;color:var(--dark);border:none;border-bottom:3px solid transparent;margin-bottom:-3px;transition:color .15s,border-color .15s;}
 .mast-nav-inner a:first-child{padding-left:0;}
-.mast-nav-inner a:hover{color:var(--goldlt);border-bottom-color:var(--goldlt);}
-.mast-nav-inner button.nav-tab-btn{flex-shrink:0;display:flex;align-items:center;padding:8px 14px 6px;font-size:13px;font-weight:500;letter-spacing:.02em;white-space:nowrap;font-family:'DM Sans',sans-serif;background:none;color:#fff;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:color .15s,border-color .15s;}
-.mast-nav-inner button.nav-tab-btn:hover{color:var(--goldlt);border-bottom-color:var(--goldlt);}
+.mast-nav-inner a:hover{color:var(--plum);border-bottom-color:var(--plum);}
+.mast-nav-inner button.nav-tab-btn{flex-shrink:0;display:flex;align-items:center;height:52px;padding:0 18px;font-size:14px;font-weight:600;letter-spacing:.01em;white-space:nowrap;font-family:'DM Sans',sans-serif;background:none;color:var(--dark);border:none;border-bottom:3px solid transparent;margin-bottom:-3px;cursor:pointer;transition:color .15s,border-color .15s;}
+.mast-nav-inner button.nav-tab-btn:hover{color:var(--plum);border-bottom-color:var(--plum);}
 
 /* OneSignal subscribe link — scoped to #dwc-mast to outrank injected styles */
 #dwc-mast .onesignal-customlink-container{
@@ -438,16 +409,16 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
 
 @media(max-width:860px){
   .mast-util-inner{padding:3px 14px;min-height:28px;}
-  .mast-tagline{display:none;}
-  .mast-logo-inner{padding:8px 14px 6px;gap:10px;row-gap:4px;}
-  .mast-word{font-size:28px;}
-  .mast-sep{height:18px;}
-  .mast-section{font-size:13px;}
+  .mast-logo-inner{padding:14px 14px 10px;gap:10px;row-gap:8px;}
+  .mast-wordtag{font-size:10px;letter-spacing:.16em;}
+  .mast-word{font-size:40px;}
+  .mast-sep{height:20px;margin-bottom:4px;}
+  .mast-section{font-size:13px;margin-bottom:3px;}
   .mast-profile-title,.mast-profile-points{display:none;}
   .mast-profile{gap:8px;}
   .mast-actions{gap:8px;}
-  .mast-nav-inner{padding:0 14px 4px;}
-  .mast-nav-inner a{padding:7px 12px 5px;font-size:12.5px;}
+  .mast-nav-inner{padding:0 14px;}
+  .mast-nav-inner a,.mast-nav-inner button.nav-tab-btn{height:46px;padding:0 14px;font-size:13.5px;}
   .mast-guest{padding:0 14px 8px;}
 }
 
@@ -531,7 +502,6 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
     <!-- Top strip: identity + account actions -->
     <div class="mast-util">
       <div class="mast-util-inner">
-        <span class="mast-tagline">Strong Women &middot; Strong Voices</span>
         <div class="mast-util-right">
           <!-- Member profile -->
           <div id="stats-profile" class="mast-profile hidden">
@@ -560,20 +530,16 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
     <div class="mast-logo-row">
       <div class="mast-logo-inner">
         <div class="mast-logo">
-          <a href="https://dwcmagazine.com" target="_blank" rel="noopener" class="mast-word">DWC</a>
+          <div class="mast-logo-stack">
+            <a href="https://dwcmagazine.com" target="_blank" rel="noopener" class="mast-word">DWC</a>
+            <span class="mast-wordtag">Strong Women &middot; Strong Voices</span>
+          </div>
           <span class="mast-sep"></span>
           <span class="mast-section" id="topbar-section">Community</span>
         </div>
         <div class="mast-logo-right">
           <span class="mast-members"><b id="stats-members">&mdash;</b> Members</span>
           <span id="topbar-member-count" style="display:none;"></span>
-          <div class="bell-wrap hidden" id="bell-wrap">
-            <button class="bell-btn" id="bell-btn" title="Notifications" aria-label="Notifications">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-              <span class="bell-badge hidden" id="bell-badge">0</span>
-            </button>
-            <div class="notif-panel hidden" id="notif-panel"></div>
-          </div>
           <div class="mast-push"><div class="onesignal-customlink-container"></div></div>
         </div>
       </div>
@@ -584,9 +550,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
     <nav class="mast-nav">
       <div class="mast-nav-inner" id="site-tabs">
         <button type="button" class="nav-tab-btn" id="unlimited-tab-btn">DWC Unlimited</button>
-        <button type="button" class="nav-tab-btn" id="house-rules-tab-btn">How To</button>
+        <button type="button" class="nav-tab-btn" id="freebies-tab-btn">Freebies</button>
+        <button type="button" class="nav-tab-btn" id="house-rules-tab-btn">House Rules</button>
         <a href="https://dwcmagazine.com/" target="_blank" rel="noopener">This Week's Issue</a>
-        <a href="https://dwcmagazine.com/collections/dwc-conversations" target="_blank" rel="noopener">Shop</a>
+        <a href="https://dwcmagazine.com/collections/dwc-conversations" target="_blank" rel="noopener">Conversations</a>
         <a href="https://dwcmagazine.com/pages/pat-allchorne-book-picks" target="_blank" rel="noopener">Pat's Book Picks</a>
         <a href="https://dwcmagazine.com/pages/dwc-business-directory" target="_blank" rel="noopener">Directory</a>
         <a href="https://dwcmagazine.com/pages/dwc-podcast-directory" target="_blank" rel="noopener">Podcasts</a>
@@ -597,8 +564,6 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
 
   </div>
 
-  <div id="filter-bar" class="hidden"></div>
-
   <!-- New posts nudge banner -->
   <div id="new-posts-banner" class="hidden" style="background:linear-gradient(135deg,var(--plum),var(--plumlt));padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
     <span style="font-size:13px;color:var(--cream);font-family:'DM Sans',sans-serif;" id="new-posts-text"></span>
@@ -608,8 +573,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
   </div>
 
   <!-- Search bar -->
-  <div id="search-bar" style="background:#fff;border-bottom:1px solid var(--muted);padding:16px 20px;display:block;">
-    <div style="max-width:640px;margin:0 auto;position:relative;">
+  <div id="search-bar" style="background:#fff;border-bottom:1px solid var(--hair);padding:14px 0;display:block;">
+    <div id="search-bar-inner" style="position:relative;">
       <input type="text" id="search-input" placeholder="Search posts and members…"
         style="width:100%;border:1px solid var(--muted);border-radius:24px;padding:12px 40px 12px 18px;
         font-family:'DM Sans',sans-serif;font-size:15px;background:var(--soft);color:var(--dark);outline:none;" />
@@ -627,6 +592,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
 
       <!-- Feed main -->
       <div id="feed-main">
+        <div id="tag-filter-mobile" class="hidden"><select id="tag-filter-select" aria-label="Filter posts by tag"></select></div>
         <!-- Guest join prompt -->
         <div id="guest-join-prompt" class="hidden" style="background:#fff;border-radius:12px;padding:18px 20px;border:1px solid var(--muted);margin-bottom:20px;box-shadow:0 2px 12px rgba(92,45,78,.05);text-align:center;">
           <p style="font-family:'DM Sans',sans-serif;font-size:15px;color:var(--plum);margin-bottom:6px;font-weight:600;">Want to join the conversation?</p>
@@ -683,56 +649,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
       <aside id="sidebar">
       <div class="sidebar-sticky">
 
-        <!-- Cornerstone Partners -->
-        <div class="sidebar-card">
-          <div class="sidebar-card-header">Cornerstone Partners</div>
-          <div class="sidebar-card-body" style="padding:8px 16px;max-height:calc(100vh - 220px);overflow-y:auto;">
-
-            <div class="partner-item">
-              <img class="partner-photo" src="https://cdn.shopify.com/s/files/1/0703/3022/0765/files/DWC_Magazine_Covers_1080_Jan_Feb_March_2026_19.png?v=1771252805" alt="Michelle Wollaston">
-              <div class="partner-info">
-                <div class="partner-name">Michelle Wollaston</div>
-                <span class="partner-role">Contributor &amp; Cornerstone Partner</span>
-                <a class="partner-title" href="https://dwcmagazine.com/a/blog/post/michelle-wollaston-why-your-body-still-remembers-trauma-long-after-its-over" target="_blank">Why Your Body Still Remembers Trauma Long After It's Over</a>
-                <span class="partner-dek">Most conversations about abuse focus on the moment it occurs. But for many women, the greater impact lies in what follows. The mind may decide to move on. The body does not.</span>
-                <a class="partner-link" href="https://dwcmagazine.com/a/blog/post/michelle-wollaston-why-your-body-still-remembers-trauma-long-after-its-over" target="_blank">Read the Article →</a>
-              </div>
-            </div>
-
-            <div class="partner-item">
-              <img class="partner-photo" src="https://cdn.shopify.com/s/files/1/0703/3022/0765/files/DWC_Magazine_Covers_1080_Jan_Feb_March_2026_59.png?v=1776607668" alt="Julie Hayes">
-              <div class="partner-info">
-                <div class="partner-name">Julie Hayes</div>
-                <span class="partner-role">Contributor &amp; Cornerstone Partner</span>
-                <a class="partner-title" href="https://dwcmagazine.com/a/blog/post/julie-hayes-on-the-avalanche-of-inadequacy-boobs-bum-cheeks-and-beauty-blunders" target="_blank">The Avalanche of Inadequacy: Boobs, Bum Cheeks, and Beauty Blunders</a>
-                <span class="partner-dek">There she stood, ankle-deep in products bought in moments of weakness — each one promising to reverse, plump, tighten, and whisper kind things to her pores. All promises. Then she caught a glimpse of herself in the mirror. Always a gamble.</span>
-                <a class="partner-link" href="https://dwcmagazine.com/a/blog/post/julie-hayes-on-the-avalanche-of-inadequacy-boobs-bum-cheeks-and-beauty-blunders" target="_blank">Read the Article →</a>
-              </div>
-            </div>
-
-            <div class="partner-item">
-              <img class="partner-photo" src="https://cdn.shopify.com/s/files/1/0703/3022/0765/files/DWC_Magazine_Covers_1080_x_1080_px_57.png?v=1765452996" alt="Jamie Tedrick-Monroe">
-              <div class="partner-info">
-                <div class="partner-name">Jamie Tedrick-Monroe</div>
-                <span class="partner-role">Contributor &amp; Cornerstone Partner</span>
-                <a class="partner-title" href="https://dwcmagazine.com/a/blog/post/jamie-tedrick-monroe-on-lessons-from-the-shadows-mental-health-healing-and-year-end-renewal" target="_blank">Lessons from the Shadows: Mental Health, Healing, and Year-End Renewal</a>
-                <span class="partner-dek">Shadows are often misunderstood — seen as dark corners to avoid, or as evidence of failure. Yet they can be our greatest teachers. Addiction teaches honesty. Mental health struggles teach compassion. Each shadow carries pain, and each carries a message.</span>
-                <a class="partner-link" href="https://dwcmagazine.com/a/blog/post/jamie-tedrick-monroe-on-lessons-from-the-shadows-mental-health-healing-and-year-end-renewal" target="_blank">Read the Article →</a>
-              </div>
-            </div>
-
-            <div class="partner-item">
-              <img class="partner-photo" src="https://cdn.shopify.com/s/files/1/0703/3022/0765/files/DWC_Magazine_Covers_1080_Jan_Feb_March_2026_9.jpg?v=1779778577" alt="Sofia Pedroso">
-              <div class="partner-info">
-                <div class="partner-name">Sofia Pedroso</div>
-                <span class="partner-role">Contributor &amp; Cornerstone Partner</span>
-                <a class="partner-title" href="https://dwcmagazine.com/a/blog/post/the-breakdown-that-built-me-sofia-pedroso-on-how-a-crisis-sparked-her-business-shiffully" target="_blank">The Breakdown That Built Me: Sofia Pedroso on How a Crisis Sparked Her Business, Shiffully</a>
-                <span class="partner-dek">The breaking point came during yet another failed business attempt. On the phone with a friend, crying so hard she could barely speak. A pause. "But how many attempts were there really?" Something about that question stayed with her.</span>
-                <a class="partner-link" href="https://dwcmagazine.com/a/blog/post/the-breakdown-that-built-me-sofia-pedroso-on-how-a-crisis-sparked-her-business-shiffully" target="_blank">Read the Article →</a>
-              </div>
-            </div>
-
-          </div>
+        <!-- Tags -->
+        <div id="tag-filter-side" class="hidden">
+          <div class="tagside-head">Tags</div>
+          <div id="tag-filter-list"></div>
         </div>
 
       </div>
@@ -746,14 +666,13 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
     <div id="unlimited-view-inner"></div>
   </div>
 
-  <!-- House Rules view -->
-  <div id="thread-view" class="hidden">
-    <div class="thread-wrap">
-      <button class="btn btn-ghost btn-sm" id="thread-back" style="margin:16px 0;">&larr; Back to feed</button>
-      <div id="thread-container"></div>
-    </div>
+  <!-- Freebies view -->
+  <div id="freebies-view" class="hidden">
+    <div style="max-width:520px;margin:0 auto;padding:16px 16px 0;"><button class="btn btn-ghost btn-sm" id="freebies-back">← Back to Community</button></div>
+    <div id="freebies-view-inner"></div>
   </div>
 
+  <!-- House Rules view -->
   <div id="house-rules-view" class="hidden">
     <div style="max-width:520px;margin:0 auto;padding:16px 16px 0;"><button class="btn btn-ghost btn-sm" id="house-rules-back">← Back to Community</button></div>
     <div style="max-width:520px;margin:0 auto;padding:24px 16px 60px;">
@@ -761,8 +680,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
         <div class="sidebar-card-header">House Rules</div>
         <div class="sidebar-card-body">
           <div class="rule-item"><span class="rule-emoji" style="color:var(--plum);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><div class="rule-text"><strong>Be kind, always</strong>Disagreements are fine. Unkindness isn't. This is a safe space for women.</div></div>
-          <div class="rule-item"><span class="rule-emoji" style="color:var(--plum);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><div class="rule-text"><strong>Two posts every 12 hours</strong>Quality over quantity. You get two posts in any 12 hour window — make them count.</div></div>
+          <div class="rule-item"><span class="rule-emoji" style="color:var(--plum);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><div class="rule-text"><strong>One post per day</strong>Quality over quantity. You get one post every 24 hours — make it count.</div></div>
           <div class="rule-item"><span class="rule-emoji" style="color:var(--plum);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div class="rule-text"><strong>Share freely</strong>Personal updates, insights, conversations — always welcome, always free.</div></div>
+          <div class="rule-item"><span class="rule-emoji" style="color:var(--gold);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></span><div class="rule-text"><strong>Promoting something?</strong>We love supporting your work. Promo posts are welcome — just <a href="https://buy.stripe.com/28EeVdcG5cHLeE4dkA5Rm08" target="_blank" style="color:var(--gold);">buy us a coffee</a> first. One time only.</div></div>
           <div class="rule-item"><span class="rule-emoji" style="color:var(--plum);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></span><div class="rule-text"><strong>No spam or hate</strong>Spam, harassment, and hate speech will be removed without warning.</div></div>
           <div class="rule-item"><span class="rule-emoji" style="color:var(--gold);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><div class="rule-text"><strong>All posts are moderated</strong>We review everything before it goes live. Bear with us — good things take a moment.</div></div>
           <div class="rule-item" style="background:linear-gradient(135deg,#faf4ff,#fff8ee);border-radius:8px;padding:10px 12px;margin-top:4px;border:1px solid rgba(184,150,90,0.2);">
@@ -870,8 +790,7 @@ const MEMBER_LABELS = [
   {key:'contributor',text:'DWC Contributor',         cls:'label-contributor'},
   {key:'unlimited',  text:'DWC Unlimited',           cls:'label-unlimited'},
 ];
-const POST_WINDOW_MS  = 12 * 60 * 60 * 1000; // 12h rolling window
-const POST_LIMIT_COUNT = 2;                  // posts allowed inside that window
+const POST_LIMIT_MS = 24 * 60 * 60 * 1000; // 24h
 
 const firebaseConfig = {
   apiKey:            "AIzaSyCVyfftndug8Wr1A_GU2zvlSnEKG_4-LTM",
@@ -1011,74 +930,11 @@ function linkify(text){
   const escaped = esc(text);
   // Match full URLs (with protocol) and bare domain URLs (e.g. dwcmagazine.com/...)
   const urlPattern = /(https?:\/\/[^\s<>"]+|(?<![/@\w])(?:www\.)?[a-zA-Z0-9-]+\.[a-zA-Z]{2,}(?:\/[^\s<>"]*)?(?=\s|$))/g;
-  const withLinks = escaped.replace(urlPattern, function(url){
+  return escaped.replace(urlPattern, function(url){
     const href = url.startsWith('http') ? url : 'https://' + url;
     const display = url.length > 50 ? url.slice(0,50)+'\u2026' : url;
     return '<a href="' + href + '" target="_blank" rel="noopener noreferrer" style="color:var(--gold);word-break:break-all;">' + display + '<\/a>';
   });
-  return mentionify(withLinks);
-}
-
-// ── Mentions ────────────────────────────────────────────────
-function escRe(t){ return t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
-function mentionableUsers(){
-  return Object.values(allUsers).filter(u=>u&&u.name&&u.status==='approved');
-}
-// A member can be tagged by their display name ("Mike Devlin") or by the
-// same name with the spaces and punctuation taken out ("mikedevlin").
-const squash = n => String(n||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-function mentionForms(u){
-  const forms=[u.name];
-  const sq=squash(u.name);
-  if(sq && sq!==u.name.toLowerCase()) forms.push(sq);
-  return forms;
-}
-function mentionFormIndex(){
-  const map=new Map(), forms=[];
-  mentionableUsers().forEach(u=>mentionForms(u).forEach(f=>{ map.set(f.toLowerCase(), u.id); forms.push(f); }));
-  forms.sort((a,b)=>b.length-a.length);
-  return {map, forms};
-}
-function mentionify(html){
-  const {forms} = mentionFormIndex();
-  if(!forms.length) return html;
-  const re = new RegExp('(?<![A-Za-z0-9_])@(' + forms.map(f=>escRe(esc(f))).join('|') + ')','gi');
-  return html.replace(re,'<span class="mention">@$1<\/span>');
-}
-function findMentions(text){
-  const {map, forms} = mentionFormIndex();
-  if(!forms.length) return [];
-  const re=new RegExp('(?<![A-Za-z0-9_])@('+forms.map(escRe).join('|')+')','gi');
-  const ids=[]; let m;
-  while((m=re.exec(text))!==null){
-    const id=map.get(m[1].toLowerCase());
-    if(id) ids.push(id);
-  }
-  return [...new Set(ids)];
-}
-// Paste your Cloudflare Worker URL here to switch push on. Empty = in-app only.
-const PUSH_ENDPOINT = '';
-
-async function notifyMentions(text, postId, kind){
-  if(!currentUser) return;
-  const ids = findMentions(text).filter(id=>id!==currentUser.id);
-  for(const id of ids){
-    const nid = uid();
-    try{
-      await fbSet('notifications/'+id+'/'+nid,{
-        id:nid, type:'mention', kind, postId,
-        fromId:currentUser.id, fromName:currentUser.name,
-        snippet:text.slice(0,140), ts:Date.now(), read:false
-      });
-      if(PUSH_ENDPOINT){
-        fetch(PUSH_ENDPOINT,{
-          method:'POST',
-          headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({userId:id, nid})
-        }).catch(()=>{});
-      }
-    }catch(e){}
-  }
 }
 
 function labelBadgesHTML(labels) {
@@ -1216,11 +1072,6 @@ async function signInUser(user){
   hideEl('loading-screen');
   renderFeed();
   refreshPushPrompt();
-  startNotificationListener();
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-  window.OneSignalDeferred.push(async function(OneSignal){
-    try{ await OneSignal.login(String(user.id)); }catch(e){}
-  });
 }
 
 // ── Push notification prompt ─────────────────────────────
@@ -1228,10 +1079,14 @@ function pushPromptDismissed(){ try{ return localStorage.getItem('dwc_push_promp
 
 function refreshPushPrompt(){
   if(!currentUser || pushPromptDismissed()){ hideEl('push-prompt'); return; }
-  let native = 'default';
-  try{ native = (window.Notification && Notification.permission) || 'default'; }catch(e){}
-  if(native === 'granted' || native === 'denied'){ hideEl('push-prompt'); return; }
-  showEl('push-prompt');
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  window.OneSignalDeferred.push(function(OneSignal){
+    try{
+      const n = OneSignal.Notifications;
+      if(n.permission || n.permissionNative === 'denied') hideEl('push-prompt');
+      else showEl('push-prompt');
+    }catch(e){ hideEl('push-prompt'); }
+  });
 }
 
 document.getElementById('push-prompt-dismiss').onclick = () => {
@@ -1240,10 +1095,9 @@ document.getElementById('push-prompt-dismiss').onclick = () => {
 };
 
 document.getElementById('push-prompt-enable').onclick = () => {
-  hideEl('push-prompt');
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   window.OneSignalDeferred.push(async function(OneSignal){
-    try{ await OneSignal.User.PushSubscription.optIn(); }catch(e){}
+    try{ await OneSignal.Notifications.requestPermission(); }catch(e){}
     refreshPushPrompt();
   });
 };
@@ -1263,11 +1117,7 @@ document.getElementById('signout-btn').onclick=()=>{
   hideEl('member-btns'); showEl('guest-btns');
   hideEl('composer'); showEl('guest-join-prompt');
   hideEl('push-prompt');
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-  window.OneSignalDeferred.push(async function(OneSignal){
-    try{ await OneSignal.logout(); }catch(e){}
-  });
-  hideEl('mod-btn'); hideEl('bell-wrap'); hideEl('notif-panel'); myNotifs={}; renderNotifBadge(); currentThreadId=null; showView('feed-view');
+  hideEl('mod-btn'); showView('feed-view');
   // Reset stats bar
   const statsGuest = document.getElementById('stats-guest');
   const statsProfile = document.getElementById('stats-profile');
@@ -1509,14 +1359,11 @@ composerSubmit.onclick=async()=>{
   const text=composerText.value.trim();if(!text)return;
   // 24h post limit (not for admins/mods)
   if(!canMod(currentUser)){
-    const now=Date.now();
-    const recent=Object.values(allPosts)
-      .filter(p=>p.authorId===currentUser.id&&p.status!=='rejected'&&(now-p.ts)<POST_WINDOW_MS)
-      .sort((a,b)=>a.ts-b.ts);
-    if(recent.length>=POST_LIMIT_COUNT){
-      const oldest=recent[recent.length-POST_LIMIT_COUNT];
-      const remaining=Math.ceil((POST_WINDOW_MS-(now-oldest.ts))/3600000);
-      alert(`You've used both your posts for now. You can post again in about ${remaining} hour${remaining===1?'':'s'}. Two posts every 12 hours keeps the community fresh!`);
+    const myPosts=Object.values(allPosts).filter(p=>p.authorId===currentUser.id&&p.status!=='rejected');
+    const lastPost=myPosts.sort((a,b)=>b.ts-a.ts)[0];
+    if(lastPost&&(Date.now()-lastPost.ts)<POST_LIMIT_MS){
+      const remaining=Math.ceil((POST_LIMIT_MS-(Date.now()-lastPost.ts))/3600000);
+      alert(`You've already posted today. You can post again in about ${remaining} hour${remaining===1?'':'s'}. One post per 24 hours keeps the community fresh!`);
       return;
     }
   }
@@ -1524,7 +1371,6 @@ composerSubmit.onclick=async()=>{
   const post={id:uid(),authorId:currentUser.id,text,imageUrl:document.getElementById('composer-img')?.value.trim()||'',tag:normaliseTag(getVal('composer-tag')),ts:Date.now(),status:'pending',reactions:{},comments:{}};
   await fbSet(`posts/${post.id}`,post);
   logActivity('post', 'Submitted a post for moderation');
-  await notifyMentions(text, post.id, 'post');
   composerText.value='';
   setVal('composer-tag','');
   document.getElementById('composer-img').value='';
@@ -1557,7 +1403,7 @@ function renderFeed(){
   }
   const filtered=activeFilter==='all'?approved:approved.filter(p=>p.tag===activeFilter);
   if(filtered.length===0){container.innerHTML=`<div class="empty-state"><p>Nothing here yet. Be the first to share.<\/p><\/div>`;return;}
-  container.innerHTML=filtered.map(p=>renderPost(p,false)).join('');
+  container.innerHTML=filtered.map(renderPost).join('');
   // Track post views when posts become visible
   if('IntersectionObserver' in window){
     const observer = new IntersectionObserver(entries=>{
@@ -1635,11 +1481,16 @@ function normaliseTag(raw){
 }
 
 function renderFilterBar(tags){
-  const bar=document.getElementById('filter-bar');
-  if(tags.length===0){hideEl('filter-bar');return;}
-  showEl('filter-bar');
-  bar.innerHTML=['all',...tags].map(t=>`<button class="filter-tag${activeFilter===t?' active':''}" data-tag="${esc(t)}">#${esc(t)}<\/button>`).join('');
-  bar.querySelectorAll('.filter-tag').forEach(btn=>{btn.onclick=()=>{activeFilter=btn.dataset.tag;renderFeed();};});
+  const list=document.getElementById('tag-filter-list');
+  const sel=document.getElementById('tag-filter-select');
+  if(!list||!sel) return;
+  if(tags.length===0){hideEl('tag-filter-side');hideEl('tag-filter-mobile');return;}
+  showEl('tag-filter-side');showEl('tag-filter-mobile');
+  const all=['all',...tags];
+  list.innerHTML=all.map(t=>`<button class="filter-tag${activeFilter===t?' active':''}" data-tag="${esc(t)}">#${esc(t)}<\/button>`).join('');
+  list.querySelectorAll('.filter-tag').forEach(btn=>{btn.onclick=()=>{activeFilter=btn.dataset.tag;renderFeed();};});
+  sel.innerHTML=all.map(t=>`<option value="${esc(t)}"${activeFilter===t?' selected':''}>${t==='all'?'All tags':'#'+esc(t)}<\/option>`).join('');
+  sel.onchange=()=>{activeFilter=sel.value;renderFeed();};
 }
 
 function getReactorNames(post, key){
@@ -1668,56 +1519,50 @@ function renderReactions(post){
 }
 
 
-function renderPost(p, full){
+function renderPost(p){
   const author=getAuthor(p.authorId);
   const comments=p.comments?Object.values(p.comments).sort((a,b)=>a.ts-b.ts):[];
-  const countOf = list => list.reduce((n,c)=>n+1+(c.replies?Object.values(c.replies).length:0),0);
-  const commentCount=countOf(comments);
-  const shown = full ? comments : comments.slice(0,2);
+  const commentCount=comments.reduce((n,c)=>n+1+(c.replies?Object.values(c.replies).length:0),0);
   const canDelete=currentUser&&(p.authorId===currentUser.id||canMod(currentUser));
   const authorLabels=labelBadgesHTML(author.labels||[]);
   const commentInputHTML = currentUser
-    ? `<div class="comment-input-row" style="margin-top:${shown.length>0?'10px':'0'}">
+    ? `<div class="comment-input-row" style="margin-top:${comments.length>0?'10px':'0'}">
         <textarea placeholder="Add a comment…" rows="1" data-action="comment-input" data-id="${p.id}"><\/textarea>
         <button class="comment-submit" data-action="submit-comment" data-id="${p.id}">Post<\/button>
       <\/div>`
     : `<p style="font-size:12px;color:var(--ghost);text-align:center;padding:10px 0;"><button class="btn-link" onclick="document.getElementById('app-screen').classList.add('hidden');document.getElementById('auth-screen').classList.remove('hidden');" style="font-size:12px;">Sign in<\/button> or <button class="btn-link" onclick="document.getElementById('app-screen').classList.add('hidden');document.getElementById('auth-screen').classList.remove('hidden');document.getElementById('login-form').classList.add('hidden');document.getElementById('register-form').classList.remove('hidden');" style="font-size:12px;">join<\/button> to comment.<\/p>`;
   return `
-  <article class="post-card${p.pinned?' pinned':''}${full?' full':''}" data-id="${p.id}" id="post-${p.id}">
+  <article class="post-card${p.pinned?' pinned':''}" data-id="${p.id}" id="post-${p.id}">
     ${p.pinned?`<div class="pin-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/><\/svg> Pinned<\/div>`:''}
-    <div class="thread-row">
-      <div class="thread-avatar-col">
+    <div class="post-header">
+      <div class="post-author">
         ${avHTML(author.name,42,author.photo)}
-        <div class="thread-line"><\/div>
-      <\/div>
-      <div class="thread-main">
-        <div class="thread-head">
-          <span class="post-author-name">${esc(author.name)}<\/span>
-          <span class="post-time">${timeAgo(postTime(p))}<\/span>
-          <div style="margin-left:auto;display:flex;align-items:center;gap:4px;">
-            ${canMod(currentUser)?`<button class="pin-btn${p.pinned?' active':''}" data-action="pin-post" data-id="${p.id}" title="${p.pinned?'Unpin':'Pin post'}"><svg width="13" height="13" viewBox="0 0 24 24" fill="${p.pinned?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/><\/svg><\/button>`:''}
-            ${canDelete?`<button class="delete-btn" data-action="delete-post" data-id="${p.id}">✕<\/button>`:''}
-          <\/div>
-        <\/div>
-        ${author.title?`<div class="post-author-title">${esc(author.title)}<\/div>`:''}
-        ${authorLabels?`<div class="post-author-labels">${authorLabels}<\/div>`:''}
-        ${(author.points&&author.points>0)?`<div class="post-points">★ ${author.points} pts<\/div>`:''}
-        <div class="post-body" style="margin-top:8px;">${linkify(p.text)}<\/div>
-        ${renderMediaEmbed(p)}
-        ${p.tag?`<span class="post-tag">#${esc(p.tag)}<\/span>`:''}
-        <div class="post-actions">
-          ${renderReactions(p)}
-          <button class="comment-toggle" data-action="toggle-comments" data-id="${p.id}">💬 ${commentCount>0?commentCount+' ':''}Comment${commentCount!==1?'s':''}<\/button>
-          <button class="comment-toggle" data-action="share-post" data-id="${p.id}" style="margin-left:0;" title="Copy link">🔗 Share<\/button>
-          ${(p.views&&p.views>0)?`<span style="font-size:12px;color:var(--ghost);margin-left:auto;display:flex;align-items:center;gap:3px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/><\/svg> ${p.views}<\/span>`:''}
-          <button style="display:none;" data-action="view-post" data-id="${p.id}"><\/button>
-        <\/div>
-        <div class="comments-section${commentCount>0?'':' hidden'}" id="comments-${p.id}">
-          ${shown.map(c=>renderComment(c,p.id,false)).join('')}
-          ${(!full&&commentCount>countOf(shown))?`<button class="reply-more" data-action="open-thread" data-id="${p.id}">View all ${commentCount} replies<\/button>`:''}
-          ${commentInputHTML}
+        <div>
+          <div class="post-author-name">${esc(author.name)}<\/div>
+          ${author.title?`<div class="post-author-title">${esc(author.title)}<\/div>`:''}
+          ${authorLabels?`<div class="post-author-labels">${authorLabels}<\/div>`:''}
+          ${(author.points&&author.points>0)?`<div style="font-size:10px;color:var(--gold);font-family:'DM Sans',sans-serif;margin-top:1px;">★ ${author.points} pts<\/div>`:''}
+          <div class="post-time">${timeAgo(postTime(p))}<\/div>
         <\/div>
       <\/div>
+      <div style="display:flex;align-items:center;gap:4px;">
+        ${canMod(currentUser)?`<button class="pin-btn${p.pinned?' active':''}" data-action="pin-post" data-id="${p.id}" title="${p.pinned?'Unpin':'Pin post'}"><svg width="13" height="13" viewBox="0 0 24 24" fill="${p.pinned?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/><\/svg><\/button>`:''}
+        ${canDelete?`<button class="delete-btn" data-action="delete-post" data-id="${p.id}">✕<\/button>`:''}
+      <\/div>
+    <\/div>
+    <div class="post-body">${linkify(p.text)}<\/div>
+    ${renderMediaEmbed(p)}
+    ${p.tag?`<span class="post-tag">#${esc(p.tag)}<\/span>`:''}
+    <div class="post-actions">
+      ${renderReactions(p)}
+      <button class="comment-toggle" data-action="toggle-comments" data-id="${p.id}">💬 ${commentCount>0?commentCount+' ':''}Comment${commentCount!==1?'s':''}<\/button>
+      <button class="comment-toggle" data-action="share-post" data-id="${p.id}" style="margin-left:0;" title="Copy link">🔗 Share<\/button>
+      ${(p.views&&p.views>0)?`<span style="font-size:12px;color:var(--ghost);margin-left:auto;display:flex;align-items:center;gap:3px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/><\/svg> ${p.views}<\/span>`:''}
+      <button style="display:none;" data-action="view-post" data-id="${p.id}"><\/button>
+    <\/div>
+    <div class="comments-section${commentCount>0?'':' hidden'}" id="comments-${p.id}">
+      ${comments.map(c=>renderComment(c,p.id,false)).join('')}
+      ${commentInputHTML}
     <\/div>
   <\/article>`;
 }
@@ -1738,7 +1583,7 @@ function renderComment(c,postId,isReply){
             ${canDel?`<button class="delete-btn" style="font-size:11px;" data-action="delete-comment" data-post-id="${postId}" data-comment-id="${c.id}">✕<\/button>`:''}
           <\/div>
         <\/div>
-        <div class="comment-text">${linkify(c.text)}<\/div>
+        <div class="comment-text">${esc(c.text)}<\/div>
       <\/div>
       <div class="comment-actions">
         ${!isReply?`<button class="reply-btn" data-action="toggle-reply" data-post-id="${postId}" data-comment-id="${c.id}">Reply<\/button>`:''}
@@ -1750,9 +1595,7 @@ function renderComment(c,postId,isReply){
 }
 
 function setupPostEvents(){
-  ['posts-container','thread-container'].forEach(cid=>{
-  const container = document.getElementById(cid);
-  if(!container) return;
+  const container = document.getElementById('posts-container');
   container.addEventListener('click',async e=>{
     const btn=e.target.closest('[data-action]');if(!btn)return;
     const action=btn.dataset.action;
@@ -1835,214 +1678,18 @@ function setupPostEvents(){
       const cid=uid();
       await fbSet(`posts/${btn.dataset.id}/comments/${cid}`,{id:cid,authorId:currentUser.id,text,ts:Date.now(),replies:{}});
       logActivity('comment','Left a comment');
-      await notifyMentions(text, btn.dataset.id, 'comment');
       if(text.split(/\s+/).filter(Boolean).length > 5) await awardPoints(currentUser.id, 3, 'qualifying comment');
       ta.value='';ta.style.height='';
     }
     if(action==='toggle-reply'){document.getElementById(`reply-form-${btn.dataset.commentId}`)?.classList.toggle('hidden');}
-    if(action==='submit-reply'){const ta=btn.closest('.comment-input-row')?.querySelector('textarea');const text=ta?.value.trim();if(!text)return;const rid=uid();await fbSet(`posts/${btn.dataset.postId}/comments/${btn.dataset.commentId}/replies/${rid}`,{id:rid,authorId:currentUser.id,text,ts:Date.now()});logActivity('reply','Replied to a comment');await notifyMentions(text, btn.dataset.postId, 'reply');ta.value='';ta.style.height='';document.getElementById(`reply-form-${btn.dataset.commentId}`)?.classList.add('hidden');}
+    if(action==='submit-reply'){const ta=btn.closest('.comment-input-row')?.querySelector('textarea');const text=ta?.value.trim();if(!text)return;const rid=uid();await fbSet(`posts/${btn.dataset.postId}/comments/${btn.dataset.commentId}/replies/${rid}`,{id:rid,authorId:currentUser.id,text,ts:Date.now()});logActivity('reply','Replied to a comment');ta.value='';ta.style.height='';document.getElementById(`reply-form-${btn.dataset.commentId}`)?.classList.add('hidden');}
     if(action==='delete-comment'){
       const ok = await inlineConfirm('Delete comment', 'This will permanently remove this comment.');
       if(!ok) return;
       await fbRemove('posts/'+btn.dataset.postId+'/comments/'+btn.dataset.commentId);
     }
-    if(action==='open-thread'){ openThread(btn.dataset.id); }
-  });
   });
 }
-
-
-// ── Thread view ──────────────────────────────────────────────
-let currentThreadId = null;
-
-function wireTextareas(container){
-  if(!container) return;
-  container.querySelectorAll('textarea').forEach(ta=>{
-    if(ta.dataset.wired) return;
-    ta.dataset.wired='1';
-    ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=ta.scrollHeight+'px';});
-    ta.addEventListener('keydown',e=>{
-      if(e.key==='Enter'&&!e.shiftKey){
-        const menu=document.getElementById('mention-menu');
-        if(menu&&!menu.classList.contains('hidden')) return;
-        e.preventDefault();
-        const a=ta.dataset.action;
-        if(a==='comment-input')ta.closest('.comment-input-row')?.querySelector('[data-action="submit-comment"]')?.click();
-        if(a==='reply-input')ta.closest('.comment-input-row')?.querySelector('[data-action="submit-reply"]')?.click();
-      }
-    });
-  });
-}
-
-function renderThread(){
-  const box=document.getElementById('thread-container');
-  if(!box||!currentThreadId) return;
-  const post=allPosts[currentThreadId];
-  if(!post||post.status!=='approved'){
-    box.innerHTML='<div class="empty-state"><p>This post is no longer available.<\/p><\/div>';
-    return;
-  }
-  box.innerHTML=renderPost(post,true);
-  wireTextareas(box);
-}
-
-function openThread(id){
-  currentThreadId=id;
-  showView('thread-view');
-  document.getElementById('topbar-section').textContent='Thread';
-  renderThread();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function closeThread(){
-  currentThreadId=null;
-  showView('feed-view');
-  document.getElementById('topbar-section').textContent='Community';
-}
-
-// ── Notifications ────────────────────────────────────────────
-let myNotifs={};
-
-function startNotificationListener(){
-  if(!currentUser) return;
-  showEl('bell-wrap');
-  onValue(ref(db,'notifications/'+currentUser.id),snap=>{
-    myNotifs=snap.exists()?snap.val():{};
-    renderNotifBadge();
-    if(!document.getElementById('notif-panel').classList.contains('hidden')) renderNotifPanel();
-  });
-}
-
-function notifList(){
-  return Object.values(myNotifs).sort((a,b)=>b.ts-a.ts).slice(0,30);
-}
-
-function renderNotifBadge(){
-  const unread=Object.values(myNotifs).filter(n=>!n.read).length;
-  const badge=document.getElementById('bell-badge');
-  if(!badge) return;
-  if(unread>0){ badge.textContent=unread>9?'9+':unread; showEl('bell-badge'); }
-  else hideEl('bell-badge');
-}
-
-function renderNotifPanel(){
-  const panel=document.getElementById('notif-panel');
-  if(!panel) return;
-  const list=notifList();
-  if(!list.length){ panel.innerHTML='<div class="notif-empty">No notifications yet.<\/div>'; return; }
-  panel.innerHTML=list.map(n=>`
-    <div class="notif-item${n.read?'':' unread'}" data-nid="${n.id}" data-post="${n.postId||''}">
-      <div><span class="notif-who">${esc(n.fromName||'Someone')}<\/span> mentioned you in a ${esc(n.kind||'post')}.<\/div>
-      <div style="color:var(--mid);margin-top:2px;">${esc((n.snippet||'').slice(0,90))}<\/div>
-      <div class="notif-when">${timeAgo(n.ts)}<\/div>
-    <\/div>`).join('');
-  panel.querySelectorAll('.notif-item').forEach(el=>{
-    el.onclick=async()=>{
-      const nid=el.dataset.nid, pid=el.dataset.post;
-      try{ await fbUpdate('notifications/'+currentUser.id+'/'+nid,{read:true}); }catch(e){}
-      hideEl('notif-panel');
-      if(pid && allPosts[pid]) openThread(pid);
-    };
-  });
-}
-
-// ── Mention autocomplete ─────────────────────────────────────
-let mentionState=null;
-
-function mentionMenuEl(){
-  let m=document.getElementById('mention-menu');
-  if(!m){
-    m=document.createElement('div');
-    m.id='mention-menu';
-    m.className='mention-menu hidden';
-    document.body.appendChild(m);
-  }
-  return m;
-}
-
-function closeMentionMenu(){
-  mentionState=null;
-  hideEl('mention-menu');
-}
-
-function mentionQuery(ta){
-  const pos=ta.selectionStart;
-  const before=ta.value.slice(0,pos);
-  const at=before.lastIndexOf('@');
-  if(at<0) return null;
-  if(at>0 && /[A-Za-z0-9_]/.test(before.charAt(at-1))) return null;
-  const q=before.slice(at+1);
-  if(q.length>24 || q.indexOf('\n')>=0) return null;
-  return {at,q};
-}
-
-function updateMentionMenu(ta){
-  if(!currentUser) return closeMentionMenu();
-  const mq=mentionQuery(ta);
-  if(!mq) return closeMentionMenu();
-  const q=mq.q.toLowerCase();
-  const qs=squash(mq.q);
-  const matches=mentionableUsers()
-    .filter(u=>u.id!==currentUser.id && (u.name.toLowerCase().indexOf(q)===0 || (qs!=='' && squash(u.name).indexOf(qs)===0)))
-    .sort((a,b)=>a.name.localeCompare(b.name))
-    .slice(0,6);
-  if(!matches.length) return closeMentionMenu();
-  const m=mentionMenuEl();
-  mentionState={ta,at:mq.at,len:mq.q.length,i:0,matches};
-  m.innerHTML=matches.map((u,i)=>`<div class="mention-item${i===0?' active':''}" data-i="${i}"><span class="mi-name">${esc(u.name)}<\/span>${u.title?`<span class="mi-title">${esc(u.title)}<\/span>`:''}<\/div>`).join('');
-  m.querySelectorAll('.mention-item').forEach(el=>{
-    el.onmousedown=e=>{ e.preventDefault(); pickMention(parseInt(el.dataset.i,10)); };
-  });
-  const r=ta.getBoundingClientRect();
-  m.style.left=Math.max(8,Math.min(r.left+window.scrollX, window.innerWidth-220))+'px';
-  m.style.top=(r.bottom+window.scrollY+4)+'px';
-  m.style.width=Math.max(200,Math.min(r.width,320))+'px';
-  showEl('mention-menu');
-}
-
-function paintMention(){
-  const m=document.getElementById('mention-menu');
-  if(!m||!mentionState) return;
-  m.querySelectorAll('.mention-item').forEach((el,i)=>el.classList.toggle('active',i===mentionState.i));
-}
-
-function pickMention(i){
-  if(!mentionState) return;
-  const {ta,at,len,matches}=mentionState;
-  const u=matches[i];
-  if(!u) return closeMentionMenu();
-  const before=ta.value.slice(0,at);
-  const after=ta.value.slice(at+1+len);
-  const insert='@'+u.name+' ';
-  ta.value=before+insert+after;
-  const caret=before.length+insert.length;
-  ta.focus();
-  ta.setSelectionRange(caret,caret);
-  closeMentionMenu();
-  ta.dispatchEvent(new Event('input',{bubbles:true}));
-}
-
-document.addEventListener('input',e=>{
-  if(e.target && e.target.tagName==='TEXTAREA') updateMentionMenu(e.target);
-},true);
-
-document.addEventListener('keydown',e=>{
-  const m=document.getElementById('mention-menu');
-  if(!mentionState||!m||m.classList.contains('hidden')) return;
-  if(e.target!==mentionState.ta) return;
-  if(e.key==='ArrowDown'){e.preventDefault();mentionState.i=(mentionState.i+1)%mentionState.matches.length;paintMention();}
-  else if(e.key==='ArrowUp'){e.preventDefault();mentionState.i=(mentionState.i-1+mentionState.matches.length)%mentionState.matches.length;paintMention();}
-  else if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();e.stopPropagation();pickMention(mentionState.i);}
-  else if(e.key==='Escape'){e.preventDefault();closeMentionMenu();}
-},true);
-
-document.addEventListener('click',e=>{
-  const m=document.getElementById('mention-menu');
-  if(m && !m.contains(e.target)) closeMentionMenu();
-  const panel=document.getElementById('notif-panel');
-  const bell=document.getElementById('bell-btn');
-  if(panel && !panel.contains(e.target) && bell && !bell.contains(e.target)) hideEl('notif-panel');
-});
 
 // ── Mod badge ────────────────────────────────────────────────
 function updateModBadge(){
@@ -2055,7 +1702,7 @@ function updateModBadge(){
 }
 
 // ── Top-level view switching ─────────────────────────────────
-const ALL_VIEWS = ['feed-view','thread-view','mod-view','unlimited-view','house-rules-view'];
+const ALL_VIEWS = ['feed-view','mod-view','unlimited-view','freebies-view','house-rules-view'];
 function showView(id){
   ALL_VIEWS.forEach(v => v===id ? showEl(v) : hideEl(v));
 }
@@ -2080,29 +1727,24 @@ document.getElementById('house-rules-back').onclick = () => {
 // ── DWC Unlimited tab ────────────────────────────────────────
 const CDN = 'https://dwcmagazine.com/cdn/shop/files/';
 const UNLIMITED_CONVERSATIONS = [
-  {num:1,   title:'Is This Growth Or Just Chaos?', href:null, pw:null},
-  {num:3,   title:'Is Coaching Creating Growth Or Dependence?', href:null, pw:null},
-  {num:8,   title:'Is Manifestation a Tool or a Distraction from Reality?', href:null, pw:null},
-  {num:10,  title:'Meta Pre Launch Checklist', href:'https://dwcmagazine.com/pages/dwc-freebie-meta-ads-pre-launch-checklist', pw:'adrianmole'},
-  {num:11,  title:'Meta Ads Uncomplicated', href:'https://dwcmagazine.com/pages/conversations-11-meta-ads-uncomplicated', pw:'marigold'},
-  {num:18,  title:'How To Set Boundaries and Protect Your Energy', href:null, pw:null},
-  {num:19,  title:'How to Build a Business That Works Around Your Energy, Not Your Calendar', href:null, pw:null},
-  {num:20,  title:'Plan for the Future When the Present Feels Financially Overwhelming', href:null, pw:null},
-  {num:23,  title:'How To Get Featured in the Media Without a PR Agency or a Big Budget', href:'https://dwcmagazine.com/pages/dwc-conversations-23-how-to-get-featured-in-media', pw:'marigold'},
-  {num:28,  title:'Where Are My Customers?', href:'https://dwcmagazine.com/pages/dwc-conversations-28-where-are-my-customers', pw:'marigold'},
-  {num:30,  title:'Mic Drop: How To Launch & Promote Your Podcast', href:'https://dwcmagazine.com/pages/dwc-conversations-30-mic-drop-how-to-launch-promote-your-podcast', pw:'marigold'},
-  {num:39,  title:'Charge It Like You Mean It', href:'https://dwcmagazine.com/pages/dwc-conversations-39-charge-it-like-you-mean-it', pw:'marigold'},
-  {num:88,  title:'Moon Phases with Michelle Wollaston', href:'https://dwcmagazine.com/pages/conversations-88-michelle-wollaston-moon-phases', pw:'marigold'},
-  {num:100, title:'100 Ways to Get Publicity Without Social Media', href:'https://dwcmagazine.com/pages/dwc-100th-issue-freebie', pw:'wintour'},
-  {num:150, title:'100 Ways to Get More Customers Without a Marketing Budget', href:'https://dwcmagazine.com/pages/100-ways-to-get-more-customers-without-a-marketing-budget', pw:'marigold'},
-  {num:197, title:'(Video Class) How To Make Traditional Beer Battered Fish & Chips', href:null, pw:null},
-  {num:199, title:'Find My Niche', href:'https://dwcmagazine.com/pages/find-my-niche', pw:'marigold'},
-  {num:200, title:'The Newsletter Nobody Dreads', href:'https://dwcmagazine.com/pages/dwc-conversations-200-the-newsletter-nobody-dreads', pw:'marigold'},
-  {num:201, title:'Where Are You Losing Customers', href:'https://dwcmagazine.com/pages/where-are-you-losing-customers', pw:'marigold'},
-  {num:206, title:'(Video Class) How To Make Tie & Dye Clothing', href:null, pw:null},
-  {num:215, title:'Halloween Planner', href:'https://dwcmagazine.com/pages/halloween-planner', pw:'freddie'},
-  {num:216, title:'Christmas Planner', href:'https://dwcmagazine.com/pages/christmas-planner', pw:'hallmark'},
-  {num:246, title:'(In Person) Menopause: Turns Out... It\'s Not Just Me!', href:null, pw:null},
+  {num:1,   title:'Is This Growth Or Just Chaos?', img:CDN+'DWC-Conversations-1_-Is-This-Growth-Or-Just-Chaos_-DWC-Magazine-98099057.png?v=1777046528&width=160', href:null, pw:null},
+  {num:3,   title:'Is Coaching Creating Growth Or Dependence?', img:CDN+'DWC-Conversations-3_-Is-Coaching-Creating-Growth-Or-Dependence_-DWC-Magazine-98091022.png?v=1777046528&width=160', href:null, pw:null},
+  {num:8,   title:'Is Manifestation a Tool or a Distraction from Reality?', img:CDN+'DWC-Conversations-8_-Is-Manifestation-a-Tool-or-a-Distraction-from-Reality_-DWC-Magazine-98098956.png?v=1777046544&width=160', href:null, pw:null},
+  {num:10,  title:'Meta Pre Launch Checklist', img:CDN+'dwc-free-download-meta-ads-pre-launch-checklist-8250467.jpg?v=1786880465&width=160', href:'https://dwcmagazine.com/pages/dwc-freebie-meta-ads-pre-launch-checklist', pw:'adrianmole'},
+  {num:11,  title:'Meta Ads Uncomplicated', img:CDN+'dwc-conversations-11-meta-ads-uncomplicated-3920761.jpg?v=1786714386&width=160', href:'https://dwcmagazine.com/pages/conversations-11-meta-ads-uncomplicated', pw:'marigold'},
+  {num:18,  title:'How To Set Boundaries and Protect Your Energy', img:CDN+'DWC-Conversations-18_-How-To-Set-Boundaries-and-Protect-Your-Energy-DWC-Magazine-98090925.png?v=1777046541&width=160', href:null, pw:null},
+  {num:19,  title:'How to Build a Business That Works Around Your Energy, Not Your Calendar', img:CDN+'DWC-Conversations-19_-How-to-Build-a-Business-That-Works-Around-Your-Energy_-Not-Your-Calendar-DWC-Magazine-98100892.png?v=1777046553&width=160', href:null, pw:null},
+  {num:20,  title:'Plan for the Future When the Present Feels Financially Overwhelming', img:CDN+'DWC-Conversations-20_-Plan-for-the-Future-When-the-Present-Feels-Financially-Overwhelming-DWC-Magazine-98101097.png?v=1777046552&width=160', href:null, pw:null},
+  {num:23,  title:'How To Get Featured in the Media Without a PR Agency or a Big Budget', img:CDN+'DWC-Conversations-23_-How-To-Get-Featured-in-the-Media-Without-a-PR-Agency-or-a-Big-Budget-DWC-Magazine-98091341.png?v=1777046544&width=160', href:'https://dwcmagazine.com/pages/dwc-conversations-23-how-to-get-featured-in-media', pw:'marigold'},
+  {num:28,  title:'Where Are My Customers?', img:CDN+'dwc-conversations-28-where-are-my-customers-2945986.png?v=1786051748&width=160', href:'https://dwcmagazine.com/pages/dwc-conversations-28-where-are-my-customers', pw:'marigold'},
+  {num:30,  title:'Mic Drop: How To Launch & Promote Your Podcast', img:CDN+'dwc-conversations-30-mic-drop-how-to-launch-promote-your-podcast-1770324.jpg?v=1786714386&width=160', href:'https://dwcmagazine.com/pages/dwc-conversations-30-mic-drop-how-to-launch-promote-your-podcast', pw:'marigold'},
+  {num:39,  title:'Charge It Like You Mean It', img:CDN+'dwc-conversations-39-charge-it-like-you-mean-it-2749425.png?v=1786465805&width=160', href:'https://dwcmagazine.com/pages/dwc-conversations-39-charge-it-like-you-mean-it', pw:'marigold'},
+  {num:100, title:'100 Ways to Get Publicity Without Social Media', img:CDN+'dwc-100th-issue-free-download-8700078.png?v=1786465805&width=160', href:'https://dwcmagazine.com/pages/dwc-100th-issue-freebie', pw:'wintour'},
+  {num:150, title:'100 Ways to Get More Customers Without a Marketing Budget', img:CDN+'100-Ways-to-Get-More-Customers-Without-a-Marketing-Budget-_Issue-150_-DWC-Magazine-102051178.jpg?v=1787494534&width=160', href:'https://dwcmagazine.com/pages/100-ways-to-get-more-customers-without-a-marketing-budget', pw:'marigold'},
+  {num:197, title:'(Video Class) How To Make Traditional Beer Battered Fish & Chips', img:CDN+'dwc-conversations-197-video-class-how-to-make-traditional-beer-battered-fish-chips-5622397.png?v=1785802925&width=160', href:null, pw:null},
+  {num:200, title:'The Newsletter Nobody Dreads', img:CDN+'DWC-Conversations-30_-Mic-Drop-How-To-Launch-_-Promote-Your-Podcast-DWC-Magazine-101534231.png?v=1784957490&width=160', href:'https://dwcmagazine.com/pages/dwc-conversations-200-the-newsletter-nobody-dreads', pw:'marigold'},
+  {num:206, title:'(Video Class) How To Make Tie & Dye Clothing', img:CDN+'dwc-conversations-206-video-class-how-to-make-tie-dye-clothing-1551616.png?v=1785802928&width=160', href:null, pw:null},
+  {num:246, title:'(In Person) Menopause: Turns Out... It\'s Not Just Me!', img:CDN+'dwc-conversations-246-in-person-menopause-turns-out-its-not-just-me-9606396.jpg?v=1786051746&width=160', href:null, pw:null},
 ];
 const hasUnlimited = u => !!(u && u.status !== 'pending' && ((u.labels || []).includes('unlimited') || u.role === 'admin'));
 
@@ -2115,7 +1757,7 @@ function renderUnlimitedGuest(){
         <button class="btn btn-primary" id="unlimited-join-btn">Join the community</button>
         <button class="btn btn-ghost" id="unlimited-signin-btn">Sign in</button>
       </div>
-      <p class="unlimited-gate-cta">Not bought DWC Unlimited yet? <a href="https://dwcmagazine.com/products/dwc-100th-issue-bundle" target="_blank" rel="noopener">Buy the DWC 100th Issue Bundle</a>, or email <a href="mailto:hello@dwcmagazine.com">hello@dwcmagazine.com</a> and we'll sort you out.</p>
+      <p class="unlimited-gate-cta">Not bought DWC Unlimited yet? <a href="https://dwcmagazine.com/products/dwc-conversations-unlimited" target="_blank" rel="noopener">Purchase DWC Unlimited</a>, or email <a href="mailto:hello@dwcmagazine.com">hello@dwcmagazine.com</a> and we'll sort you out.</p>
     </div>`;
   document.getElementById('unlimited-join-btn').onclick   = () => document.getElementById('guest-join-btn').click();
   document.getElementById('unlimited-signin-btn').onclick = () => document.getElementById('guest-signin-btn').click();
@@ -2126,7 +1768,7 @@ function renderUnlimitedLocked(){
     <div class="unlimited-gate">
       <h2>DWC Unlimited</h2>
       <p class="unlimited-gate-sub">Your account isn't marked as DWC Unlimited yet. Once we've added it, every Conversation appears here automatically.</p>
-      <p class="unlimited-gate-cta">Already purchased? Email <a href="mailto:hello@dwcmagazine.com">hello@dwcmagazine.com</a> with the email address you joined with and we'll switch it on. Not yet? <a href="https://dwcmagazine.com/products/dwc-100th-issue-bundle" target="_blank" rel="noopener">Buy the DWC 100th Issue Bundle</a>.</p>
+      <p class="unlimited-gate-cta">Already purchased? Email <a href="mailto:hello@dwcmagazine.com">hello@dwcmagazine.com</a> with the email address you joined with and we'll switch it on. Not yet? <a href="https://dwcmagazine.com/products/dwc-conversations-unlimited" target="_blank" rel="noopener">Purchase DWC Unlimited</a>.</p>
     </div>`;
 }
 
@@ -2141,7 +1783,7 @@ function renderUnlimitedList(){
           const tag = ready ? 'a' : 'div';
           const hrefAttr = ready ? `href="${esc(c.href)}" target="_blank" rel="noopener"` : '';
           return `<${tag} class="unlimited-conv-item${ready?'':' disabled'}" ${hrefAttr}>
-            <div class="unlimited-conv-sq">${c.num}<\/div>
+            <img class="unlimited-conv-img" src="${esc(c.img)}" alt=""/>
             <div class="unlimited-conv-info">
               <div class="unlimited-conv-title">DWC Conversations ${c.num}: ${esc(c.title)}</div>
               <div class="unlimited-conv-pw${ready?'':' pending'}">${ready?`Password: ${esc(c.pw)}`:'Password coming soon'}</div>
@@ -2154,12 +1796,67 @@ function renderUnlimitedList(){
 
 function openUnlimitedView(){
   showView('unlimited-view');
-  document.getElementById('topbar-section').textContent='Community';
+  document.getElementById('topbar-section').textContent='DWC Unlimited';
   if(!currentUser){ renderUnlimitedGuest(); return; }
   hasUnlimited(currentUser) ? renderUnlimitedList() : renderUnlimitedLocked();
 }
 document.getElementById('unlimited-tab-btn').onclick = openUnlimitedView;
 document.getElementById('unlimited-back').onclick = () => {
+  showView('feed-view');
+  document.getElementById('topbar-section').textContent='Community';
+};
+
+const FREEBIES = [
+  {title:'DWC 100th Issue Special — 100 Ways to Get Publicity Without Social Media', img:CDN+'DWC-100th-Issue-Special-_-100-Ways-to-Get-Publicity-Without-Social-Media-DWC-Magazine-101802382.png?v=1787500950&width=160', href:'https://dwcmagazine.com/pages/dwc-100th-issue-freebie', pw:'wintour'},
+  {title:'Before You Spend a Penny on Meta Ads — The Pre-Launch Checklist', img:CDN+'DWC-Before-You-Spend-a-Penny-on-Meta-Ads-_-The-Pre-Launch-Checklist-DWC-Magazine-101963047.jpg?v=1787500906&width=160', href:'https://dwcmagazine.com/pages/dwc-freebie-meta-ads-pre-launch-checklist', pw:'adrianmole'},
+  {title:'100 Ways to Charge What You\'re Worth (Issue 39)', img:CDN+'100-Ways-to-Charge-What-You_re-Worth-_Issue-39_-DWC-Magazine-102051255.jpg?v=1787494723&width=160', href:'https://dwcmagazine.com/pages/dwc-conversations-39-charge-it-like-you-mean-it', pw:'marigold'},
+];
+
+const isMember = u => !!(u && u.status !== 'pending');
+
+function renderFreebiesGuest(){
+  document.getElementById('freebies-view-inner').innerHTML = `
+    <div class="unlimited-gate">
+      <h2>Freebies</h2>
+      <p class="unlimited-gate-sub">The freebies live inside the community. Join and they're yours — every one, no charge.</p>
+      <div class="unlimited-gate-form">
+        <button class="btn btn-primary" id="freebies-join-btn">Join the community</button>
+        <button class="btn btn-ghost" id="freebies-signin-btn">Sign in</button>
+      </div>
+      <p class="unlimited-gate-cta">Joining is free. <a href="https://dwcmagazine.com/collections/free-downloads" target="_blank" rel="noopener">See what's on offer</a>.</p>
+    </div>`;
+  document.getElementById('freebies-join-btn').onclick   = () => document.getElementById('guest-join-btn').click();
+  document.getElementById('freebies-signin-btn').onclick = () => document.getElementById('guest-signin-btn').click();
+}
+
+function renderFreebiesList(){
+  document.getElementById('freebies-view-inner').innerHTML = `
+    <div class="unlimited-list-card">
+      <div class="unlimited-list-header">Freebies — Yours as a Member</div>
+      <div class="unlimited-list-body">
+        ${FREEBIES.map(f=>{
+          const ready = !!(f.href && f.pw);
+          const tag = ready ? 'a' : 'div';
+          const hrefAttr = ready ? `href="${esc(f.href)}" target="_blank" rel="noopener"` : '';
+          return `<${tag} class="unlimited-conv-item${ready?'':' disabled'}" ${hrefAttr}>
+            <img class="unlimited-conv-img" src="${esc(f.img)}" alt=""/>
+            <div class="unlimited-conv-info">
+              <div class="unlimited-conv-title">${esc(f.title)}</div>
+              <div class="unlimited-conv-pw${ready?'':' pending'}">${ready?`Password: ${esc(f.pw)}`:'Password coming soon'}</div>
+            </div>
+          <\/${tag}>`;
+        }).join('')}
+      </div>
+    </div>`;
+}
+
+function openFreebiesView(){
+  showView('freebies-view');
+  document.getElementById('topbar-section').textContent='Freebies';
+  isMember(currentUser) ? renderFreebiesList() : renderFreebiesGuest();
+}
+document.getElementById('freebies-tab-btn').onclick = openFreebiesView;
+document.getElementById('freebies-back').onclick = () => {
   showView('feed-view');
   document.getElementById('topbar-section').textContent='Community';
 };
@@ -2387,7 +2084,6 @@ function startPublicListeners(){
   onValue(ref(db,'posts'),snap=>{
     allPosts=snap.exists()?snap.val():{};
     renderFeed();
-    if(currentThreadId) renderThread();
     if(currentUser&&canMod(currentUser)) updateModBadge();
   });
   onValue(ref(db,'users'),snap=>{
@@ -2413,14 +2109,6 @@ function startPublicListeners(){
   });
 }
 
-
-document.getElementById('thread-back').onclick=closeThread;
-document.getElementById('bell-btn').onclick=e=>{
-  e.stopPropagation();
-  const panel=document.getElementById('notif-panel');
-  if(panel.classList.contains('hidden')){ renderNotifPanel(); showEl('notif-panel'); }
-  else hideEl('notif-panel');
-};
 
 setupPostEvents();
 boot();
