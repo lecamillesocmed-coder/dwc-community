@@ -263,7 +263,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
 .unlimited-conv-item:last-child{border-bottom:none;}
 .unlimited-conv-item:not(.disabled):hover .unlimited-conv-title{color:var(--gold);}
 .unlimited-conv-item.disabled{opacity:.45;cursor:default;}
-.unlimited-conv-img{width:48px;height:48px;border-radius:8px;object-fit:cover;border:1px solid var(--muted);flex-shrink:0;background:var(--soft);}
+.unlimited-conv-img{width:48px;height:48px;border-radius:8px;flex-shrink:0;background:var(--plum);display:flex;align-items:center;justify-content:center;}
+.unlimited-conv-img svg{width:20px;height:20px;stroke:var(--goldlt);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.unlimited-conv-item.disabled .unlimited-conv-img{background:var(--soft);}
+.unlimited-conv-item.disabled .unlimited-conv-img svg{stroke:var(--ghost);}
 .unlimited-conv-info{flex:1;min-width:0;}
 .unlimited-conv-title{font-family:'DM Sans',sans-serif;font-weight:600;color:var(--plum);font-size:13px;line-height:1.35;transition:color .15s;}
 .unlimited-conv-pw{font-size:11px;color:var(--gold);margin-top:3px;}
@@ -1797,6 +1800,9 @@ function renderUnlimitedLocked(){
     </div>`;
 }
 
+const ICON_OPEN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 15.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h4.5a1.5 1.5 0 0 0 1.5-1.5z"/><\/svg>`;
+const ICON_LOCK = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><\/svg>`;
+
 function renderUnlimitedList(){
   const el = document.getElementById('unlimited-view-inner');
   el.innerHTML = `
@@ -1808,7 +1814,7 @@ function renderUnlimitedList(){
           const tag = ready ? 'a' : 'div';
           const hrefAttr = ready ? `href="${esc(c.href)}" target="_blank" rel="noopener"` : '';
           return `<${tag} class="unlimited-conv-item${ready?'':' disabled'}" ${hrefAttr}>
-            <img class="unlimited-conv-img" src="${esc(c.img)}" alt=""/>
+            <span class="unlimited-conv-img">${ready?ICON_OPEN:ICON_LOCK}<\/span>
             <div class="unlimited-conv-info">
               <div class="unlimited-conv-title">${esc(c.title)}</div>
               <div class="unlimited-conv-pw${ready?'':' pending'}">${ready?`Password: ${esc(c.pw)}`:'Password coming soon'}</div>
@@ -1864,7 +1870,7 @@ function renderFreebiesList(){
           const tag = ready ? 'a' : 'div';
           const hrefAttr = ready ? `href="${esc(f.href)}" target="_blank" rel="noopener"` : '';
           return `<${tag} class="unlimited-conv-item${ready?'':' disabled'}" ${hrefAttr}>
-            <img class="unlimited-conv-img" src="${esc(f.img)}" alt=""/>
+            <span class="unlimited-conv-img">${ready?ICON_OPEN:ICON_LOCK}<\/span>
             <div class="unlimited-conv-info">
               <div class="unlimited-conv-title">${esc(f.title)}</div>
               <div class="unlimited-conv-pw${ready?'':' pending'}">${ready?`Password: ${esc(f.pw)}`:'Password coming soon'}</div>
