@@ -1,0 +1,47 @@
+# DWC Community — static page builder
+# VERSION: 1.0 — 16 Dec 2026 16:00 (Kuala Lumpur, UTC+8)
+#
+# Reads approved posts and members from Firebase and commits one static HTML
+# page per post and per member, plus sitemap.xml. Runs every hour, and on
+# demand from the Actions tab (Run workflow).
+
+name: Build community pages
+
+on:
+  schedule:
+    - cron: '17 * * * *'      # hourly, at 17 past
+  workflow_dispatch:           # manual run button
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate pages
+        run: node scripts/generate.mjs
+
+      - name: Commit anything that changed
+        run: |
+          git config user.name  "DWC page builder"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Rebuild community pages"
+            git push
+          fi
