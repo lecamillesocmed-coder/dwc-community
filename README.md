@@ -8,7 +8,7 @@ Static site on GitHub Pages, with a Firebase Realtime Database back end.
 | File | Version | Received / changed (Kuala Lumpur, UTC+8) |
 |---|---|---|
 | `index.html` | 1.1 | 16 Dec 2026, 15:35 |
-| `scripts/generate.mjs` | 1.0 | 16 Dec 2026, 16:00 |
+| `scripts/generate.mjs` | 1.1 | 16 Dec 2026, 22:10 |
 | `.github/workflows/build-pages.yml` | 1.0 | 16 Dec 2026, 16:00 |
 | `robots.txt` | 1.0 | 16 Dec 2026, 16:00 |
 | `sitemap.xml` | generated | rebuilt hourly by the workflow |
@@ -41,6 +41,13 @@ change its web address or break a link someone has already shared.
 **`generated.json`** lists the files the last run produced, so the next run can
 delete pages whose posts or members have gone. Deleting it leaves orphaned
 pages behind.
+
+### Members with no posts
+
+A member page that would say only "No posts yet" is written with
+`noindex, follow` and left out of `sitemap.xml`. The page still exists at its
+URL and is still listed on `/members/`, so it can be shared. It becomes
+indexable and enters the sitemap automatically on that member's first post.
 
 ### Excluding a single post
 
