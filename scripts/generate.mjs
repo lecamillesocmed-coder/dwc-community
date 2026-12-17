@@ -1,13 +1,18 @@
 #!/usr/bin/env node
 /*
  * DWC Community — static page generator
- * VERSION: 1.0 — 16 Dec 2026 16:00 (Kuala Lumpur, UTC+8)
+ * VERSION: 1.2 — 17 Dec 2026 19:50 (Kuala Lumpur, UTC+8)
  *
  * Reads approved posts and members from the Firebase Realtime Database and
  * writes one static HTML page per post and per member into the repository
  * root, plus sitemap.xml. Run by .github/workflows/build-pages.yml.
  *
  * Nothing here writes to Firebase. It only reads.
+ *
+ * v1.2: reads members from the public `profiles` node. Private member records
+ * (`users`) are closed to the public by the database rules and hold email
+ * addresses, so the generator never touches them. A profile exists only for
+ * an approved member.
  */
 
 import { mkdir, writeFile, readFile, rm, readdir } from 'node:fs/promises';
@@ -117,7 +122,7 @@ footer.foot a{color:var(--ghost)}
 @media(max-width:600px){h1{font-size:27px}.word{font-size:32px}article p{font-size:16px}}
 `.trim();
 
-function page({ title, description, canonical, jsonld, body }) {
+function page({ title, description, canonical, jsonld, body, noindex }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -126,7 +131,7 @@ function page({ title, description, canonical, jsonld, body }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}"/>
 <link rel="canonical" href="${esc(canonical)}"/>
-<meta name="robots" content="index, follow"/>
+<meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow'}"/>
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="DWC Community"/>
 <meta property="og:title" content="${esc(title)}"/>
@@ -157,12 +162,24 @@ ${body}
 /* ── main ────────────────────────────────────────────────────────────── */
 
 async function main() {
-  const [postsRaw, usersRaw] = await Promise.all([
+  const [postsRaw, profilesRaw] = await Promise.all([
     fetchJSON(`${DB}/posts.json`),
-    fetchJSON(`${DB}/users.json`)
+    fetchJSON(`${DB}/profiles.json`)
   ]);
 
-  const users = Object.values(usersRaw || {}).filter(u => u && u.id);
+  /* Every profile is an approved member. */
+  const users = Object.values(profilesRaw || {}).filter(u => u && u.id);
+
+  /* Safety stop. An empty member list means the read failed or the profiles
+     have not been built yet, never that every member has left. Carrying on
+     would delete every post and member page, so stop and change nothing. */
+  if (users.length === 0) {
+    let hadMembers = false;
+    if (existsSync(MANIFEST)) {
+      try { hadMembers = (JSON.parse(await readFile(MANIFEST, 'utf8')).members || 0) > 0; } catch {}
+    }
+    if (hadMembers) throw new Error('No member profiles found, but the last run had members. Stopping without changing any pages. Run the security upgrade in Moderation, then run this workflow again.');
+  }
   const byId  = new Map(users.map(u => [u.id, u]));
 
   /* Stable slugs: once a post has a URL it keeps it, even if the text is edited. */
@@ -174,7 +191,7 @@ async function main() {
   /* Member slugs, de-duplicated on name collision. */
   const memberSlug = new Map();
   const taken = new Set();
-  for (const u of users.filter(u => u.status === 'approved').sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0))) {
+  for (const u of users.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0))) {
     let s = slugify(u.name) || 'member';
     let n = 2;
     while (taken.has(s)) s = `${slugify(u.name)}-${n++}`;
@@ -292,14 +309,18 @@ async function main() {
           memberOf: { '@type': 'Organization', name: 'DWC Community', url: `${SITE}/` }
         }
       },
-      body
+      body,
+      /* A page saying only "No posts yet" is thin content. The URL stays live
+         and shareable, but Google is not asked to index it until there is
+         something on it. It enters the sitemap on the member's first post. */
+      noindex: mine.length === 0
     });
 
     const dir = path.join(ROOT, aSlug);
     await mkdir(dir, { recursive: true });
     await writeFile(path.join(dir, 'index.html'), html);
     written.push(`${aSlug}/index.html`);
-    urls.push({ loc: canonical, pri: '0.6' });
+    if (mine.length > 0) urls.push({ loc: canonical, pri: '0.6' });
   }
 
   /* ── members index: the home page's one crawlable route into everything ── */
