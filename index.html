@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>DWC Community by DWC Magazine</title>
-<!-- VERSION: 16 Dec 2026 15:35 (Kuala Lumpur, UTC+8) -->
+<!-- VERSION: 17 Dec 2026 19:38 (Kuala Lumpur, UTC+8) — v1.2 Firebase Authentication, private member records -->
 
 <!-- Primary SEO -->
 <meta name="description" content="DWC Community is where readers and contributors meet. Join Michelle Wollaston, Julie Hayes, Jamie Tedrick-Monroe, Sofia Pedroso, Annette Densham and women from around the world. Share stories, connect, and celebrate each other. Part of DWC Magazine, published weekly in 106 countries." />
@@ -467,28 +467,39 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
       <div class="field"><label>EMAIL</label><input type="email" id="login-email" placeholder="you@example.com"/><div class="field-error hidden" id="login-email-err"></div></div>
       <div class="field"><label>PASSWORD</label><div class="pw-wrap"><input type="password" id="login-password" placeholder="••••••••"/><button type="button" class="pw-toggle" data-target="login-password" aria-label="Show password"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="field-error hidden" id="login-pass-err"></div></div>
       <button class="btn btn-primary btn-full" id="login-btn">Sign In</button>
-      <p style="text-align:center;margin-top:10px;font-size:12px;color:var(--ghost);">Forgotten your password? <button class="btn-link" style="font-size:12px;" id="go-forgot">Request a reset</button></p>
+      <p style="text-align:center;margin-top:10px;font-size:12px;color:var(--ghost);">Forgotten your password? <button class="btn-link" style="font-size:12px;" id="go-forgot">Reset it</button></p>
+      <div style="margin-top:14px;padding:11px 13px;background:var(--soft);border-radius:10px;font-size:12px;color:var(--mid);line-height:1.6;text-align:center;">Member before 18 December 2026? We&rsquo;ve upgraded sign-in. <button class="btn-link" style="font-size:12px;" id="go-setup">Set your new password</button> once to continue.</div>
       <div class="divider"><span>OR</span></div>
       <p class="auth-switch">New here? <button class="btn-link" id="go-register">Request access</button></p>
     </div>
     <div id="forgot-form" class="hidden">
-      <p style="font-size:13px;color:var(--mid);margin-bottom:18px;line-height:1.6;">Enter your email and we'll flag a reset request for the admin. You'll receive a temporary password once it's been processed.</p>
+      <p style="font-size:13px;color:var(--mid);margin-bottom:18px;line-height:1.6;">Enter the email you joined with and we&rsquo;ll email you a link to choose a new password.</p>
       <div class="field"><label>EMAIL</label><input type="email" id="forgot-email" placeholder="you@example.com"/><div class="field-error hidden" id="forgot-email-err"></div></div>
-      <button class="btn btn-primary btn-full" id="forgot-btn">Request Reset</button>
+      <button class="btn btn-primary btn-full" id="forgot-btn">Email Me a Link</button>
       <div class="divider"><span>OR</span></div>
       <p class="auth-switch"><button class="btn-link" id="go-login-from-forgot">Back to Sign In</button></p>
     </div>
     <div id="forgot-sent" class="hidden" style="text-align:center;padding:10px 0;">
       <div style="font-size:32px;margin-bottom:12px;">📬</div>
-      <h3 style="font-family:'DM Sans',sans-serif;font-weight:700;color:var(--plum);font-size:18px;margin-bottom:8px;">Request Sent</h3>
-      <p style="font-size:13px;color:var(--mid);line-height:1.6;margin-bottom:20px;">Your reset request has been received. The admin will set a temporary password for you shortly.</p>
+      <h3 style="font-family:'DM Sans',sans-serif;font-weight:700;color:var(--plum);font-size:18px;margin-bottom:8px;">Check Your Inbox</h3>
+      <p style="font-size:13px;color:var(--mid);line-height:1.6;margin-bottom:20px;">If there&rsquo;s an account for that email, a reset link is on its way. It can take a few minutes, so check your spam folder too.</p>
       <button class="btn btn-ghost btn-full" id="forgot-back-login">Back to Sign In</button>
+    </div>
+
+    <div id="setup-form" class="hidden">
+      <p style="font-size:13px;color:var(--mid);margin-bottom:18px;line-height:1.6;">Sign-in is now more secure. Members who joined before 18 December 2026 choose a new password once, then confirm it from their inbox. Your posts, points and labels stay exactly as they are.</p>
+      <div class="field"><label>EMAIL YOU JOINED WITH</label><input type="email" id="setup-email" placeholder="you@example.com"/><div class="field-error hidden" id="setup-email-err"></div></div>
+      <div class="field"><label>NEW PASSWORD</label><input type="password" id="setup-password" placeholder="Min. 8 characters"/><div class="field-error hidden" id="setup-pass-err"></div></div>
+      <div class="field"><label>CONFIRM PASSWORD</label><input type="password" id="setup-confirm" placeholder="••••••••"/><div class="field-error hidden" id="setup-confirm-err"></div></div>
+      <button class="btn btn-primary btn-full" id="setup-btn">Set Password</button>
+      <div class="divider"><span>OR</span></div>
+      <p class="auth-switch"><button class="btn-link" id="go-login-from-setup">Back to Sign In</button></p>
     </div>
 
     <div id="register-form" class="hidden">
       <div class="field"><label>FULL NAME</label><input type="text" id="reg-name" placeholder="Your name"/><div class="field-error hidden" id="reg-name-err"></div></div>
       <div class="field"><label>EMAIL</label><input type="email" id="reg-email" placeholder="you@example.com"/><div class="field-error hidden" id="reg-email-err"></div></div>
-      <div class="field"><label>PASSWORD</label><input type="password" id="reg-password" placeholder="Min. 6 characters"/><div class="field-error hidden" id="reg-pass-err"></div></div>
+      <div class="field"><label>PASSWORD</label><input type="password" id="reg-password" placeholder="Min. 8 characters"/><div class="field-error hidden" id="reg-pass-err"></div></div>
       <div class="field"><label>CONFIRM PASSWORD</label><input type="password" id="reg-confirm" placeholder="••••••••"/><div class="field-error hidden" id="reg-confirm-err"></div></div>
       <p style="font-size:11.5px;color:var(--mid);line-height:1.6;margin:-4px 0 16px;padding:11px 13px;background:var(--soft);border-radius:10px;">Posts approved in DWC Community are published as public pages on community.dwcmagazine.com, under your name, and can appear in search engines. If you&rsquo;d rather a post stayed inside the community, tell us before posting it.</p>
       <button class="btn btn-primary btn-full" id="register-btn">Create Account</button>
@@ -506,6 +517,23 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
     <h2 style="font-family:'DM Sans',sans-serif;font-weight:700;color:var(--plum);font-size:20px;margin:16px 0 10px;">Application Received</h2>
     <p style="color:var(--mid);font-size:14px;line-height:1.7;">Your account is awaiting approval.<br/>You'll be able to sign in once reviewed.</p>
     <button class="btn btn-ghost" style="margin-top:24px;" id="pending-back">Back to Sign In</button>
+  </div>
+</div>
+
+<!-- Verify email -->
+<div id="verify-screen" class="hidden" style="min-height:100vh;background:radial-gradient(ellipse at 60% 0%,#7a3060 0%,var(--plumdk) 45%,#1a0e16 100%);display:flex;align-items:center;justify-content:center;padding:20px;">
+  <div class="auth-card" style="text-align:center;padding:40px 36px;">
+    <div class="dwc-masthead" style="margin-bottom:16px;"><div class="dwc-name">DWC</div><div class="dwc-sub">Strong Women, Strong Voices</div></div>
+    <div class="dwc-rule"></div>
+    <h2 style="font-family:'DM Sans',sans-serif;font-weight:700;color:var(--plum);font-size:20px;margin:16px 0 10px;">Confirm Your Email</h2>
+    <p style="color:var(--mid);font-size:14px;line-height:1.7;">We&rsquo;ve sent a link to <b id="verify-email" style="color:var(--plum);"></b>. Click it, then come back here and press Continue.</p>
+    <p style="color:var(--ghost);font-size:12px;line-height:1.6;margin-top:8px;">Nothing there after a few minutes? Check your spam folder.</p>
+    <div class="field-error hidden" id="verify-err" style="margin-top:12px;"></div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:22px;">
+      <button class="btn btn-primary btn-full" id="verify-continue">Continue</button>
+      <button class="btn btn-ghost btn-full" id="verify-resend">Send the Link Again</button>
+      <button class="btn-link" id="verify-back" style="margin-top:6px;">Use a different email</button>
+    </div>
   </div>
 </div>
 
@@ -734,15 +762,14 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);
       <div class="tab-bar">
         <button class="tab-btn active" data-tab="pending-users">Members <span class="badge-count hidden" id="tab-users-count"></span></button>
         <button class="tab-btn" data-tab="pending-posts">Posts <span class="badge-count hidden" id="tab-posts-count"></span></button>
-        <button class="tab-btn" data-tab="password-resets">Passwords <span class="badge-count hidden" id="tab-resets-count"></span></button>
         <button class="tab-btn" data-tab="all-members">All Members</button>
         <button class="tab-btn" data-tab="activity">Activity</button>
       </div>
     </div>
     <div class="mod-content">
+      <div id="security-upgrade"></div>
       <div id="tab-pending-users"></div>
       <div id="tab-pending-posts" class="hidden"></div>
-      <div id="tab-password-resets" class="hidden"></div>
       <div id="tab-all-members" class="hidden"></div>
       <div id="tab-activity" class="hidden"></div>
     </div>
@@ -823,6 +850,10 @@ import { initializeApp }               from "https://www.gstatic.com/firebasejs/
 import { getDatabase, ref, set, get,
          update, remove, onValue, off,
          onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword,
+         createUserWithEmailAndPassword, sendEmailVerification,
+         sendPasswordResetEmail, signOut, updateProfile,
+         deleteUser }                   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const ADMIN_EMAIL = "lecamillesocmed@gmail.com";
 const REACTIONS   = [
@@ -852,18 +883,19 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db  = getDatabase(app);
+const auth = getAuth(app);
 
 let currentUser  = null;
-let allUsers     = {};
+let allUsers     = {}; // private records, moderators only, keyed by sanitised email
+let allProfiles  = {}; // public profiles, keyed by member id
 let allPosts     = {};
-let allResets    = {};
+let modUnsubs    = [];
 let allActivity  = {};
 let activeFilter = "all";
 let memberSearch = "";
 let labelsTarget = null;
 
 const uid      = () => Date.now().toString(36)+Math.random().toString(36).slice(2);
-const hashPw   = s => { let h=5381; for(let i=0;i<s.length;i++) h=((h<<5)+h)^s.charCodeAt(i); return (h>>>0).toString(36); };
 const esc      = s => { const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; };
 const timeAgo  = ts => { const s=Math.floor((Date.now()-ts)/1000); if(s<60) return 'just now'; if(s<3600) return Math.floor(s/60)+'m ago'; if(s<86400) return Math.floor(s/3600)+'h ago'; return Math.floor(s/86400)+'d ago'; };
 const postTime = p => p.approvedAt || p.ts;
@@ -881,8 +913,10 @@ const showErr  = (id,m) => { const e=document.getElementById(id); if(e){e.textCo
 const clearErr = id => { const e=document.getElementById(id); if(e){e.textContent='';e.classList.add('hidden');} };
 const sanKey   = e => e.toLowerCase().replace(/\./g,'_dot_').replace(/@/g,'_at_');
 const canMod   = u => u&&(u.role==='admin'||u.role==='moderator');
-const saveSession = e => { try{localStorage.setItem('dwcforum_v3',e||'');}catch{} };
-const loadSession = () => { try{return localStorage.getItem('dwcforum_v3')||null;}catch{return null;} };
+const PW_MIN   = 8;
+const myKey    = () => currentUser ? sanKey(currentUser.email) : null;
+const profileFields = u => ({ id:u.id, name:u.name||'', title:u.title||'', labels:u.labels||[], photo:u.photo||'', joinedAt:u.joinedAt||0 });
+try{ localStorage.removeItem('dwcforum_v3'); }catch{}
 
 const fbGet    = async p => { const s=await get(ref(db,p)); return s.exists()?s.val():null; };
 const fbSet    = async (p,v) => set(ref(db,p),v);
@@ -901,10 +935,11 @@ async function logActivity(type, detail){
 }
 
 async function awardPoints(userId, amount, reason){
-  const key = Object.keys(allUsers).find(k => allUsers[k].id === userId);
-  if(!key) return;
-  const current = allUsers[key].points || 0;
-  await fbUpdate('users/'+key, { points: current + amount });
+  if(!allProfiles[userId]) return;
+  try{
+    const current = (await fbGet('profiles/'+userId+'/points')) || 0;
+    await fbSet('profiles/'+userId+'/points', current + amount);
+  }catch(e){ console.warn('Points not awarded:', e && e.code); }
 }
 
 // Inline confirm — replaces confirm() which is blocked in mobile iframes
@@ -995,7 +1030,7 @@ function labelBadgesHTML(labels) {
 }
 
 function updateMemberCount() {
-  const approved = Object.values(allUsers).filter(u=>u.status==='approved').length;
+  const approved = Object.keys(allProfiles).length;
   const el = document.getElementById('topbar-member-count');
   if(el){ el.setAttribute('data-members', approved); el.textContent=''; }
   const sm = document.getElementById('stats-members');
@@ -1038,37 +1073,73 @@ document.getElementById('prompt-join').onclick      = ()=>{ hideEl('app-screen')
 document.getElementById('go-forgot').onclick=()=>{hideEl('login-form');showEl('forgot-form');};
 document.getElementById('go-login-from-forgot').onclick=()=>{hideEl('forgot-form');hideEl('forgot-sent');showEl('login-form');};
 document.getElementById('forgot-back-login').onclick=()=>{hideEl('forgot-sent');showEl('login-form');};
+const AUTH_FORMS = ['login-form','forgot-form','forgot-sent','register-form','setup-form'];
+function showAuthForm(id){ AUTH_FORMS.forEach(f => f===id ? showEl(f) : hideEl(f)); }
+function showScreen(id){ ['auth-screen','pending-screen','verify-screen','app-screen'].forEach(x => x===id ? showEl(x) : hideEl(x)); }
+
+const AUTH_MESSAGES = {
+  'auth/invalid-email':          'Enter a valid email.',
+  'auth/missing-password':       'Enter your password.',
+  'auth/weak-password':          `Choose a password of at least ${PW_MIN} characters.`,
+  'auth/too-many-requests':      'Too many attempts. Wait a few minutes and try again.',
+  'auth/network-request-failed': 'No connection. Check your internet and try again.',
+  'auth/user-disabled':          'This account has been switched off. Email hello@dwcmagazine.com.'
+};
+const authMsg = e => AUTH_MESSAGES[e && e.code] || 'Something went wrong. Please try again.';
+
+document.getElementById('go-setup').onclick=()=>showAuthForm('setup-form');
+document.getElementById('go-login-from-setup').onclick=()=>showAuthForm('login-form');
+
 document.getElementById('forgot-btn').onclick=async()=>{
   clearErr('forgot-email-err');
   const email=getVal('forgot-email');
   if(!email.includes('@')){showErr('forgot-email-err','Enter a valid email.');return;}
   const btn=document.getElementById('forgot-btn');btn.disabled=true;btn.textContent='Sending…';
-  const users=await fbGet('users');const key=sanKey(email);
-  if(!users||!users[key]){showErr('forgot-email-err','No account found with this email.');btn.disabled=false;btn.textContent='Request Reset';return;}
-  await fbSet(`passwordResets/${key}`,{email:email.toLowerCase(),name:users[key].name,requestedAt:Date.now(),status:'pending',tempPassword:''});
-  btn.disabled=false;btn.textContent='Request Reset';
-  hideEl('forgot-form');showEl('forgot-sent');
+  try{
+    await sendPasswordResetEmail(auth, email);
+  }catch(e){
+    if(e && e.code !== 'auth/user-not-found'){ showErr('forgot-email-err', authMsg(e)); btn.disabled=false; btn.textContent='Email Me a Link'; return; }
+  }
+  btn.disabled=false;btn.textContent='Email Me a Link';
+  showAuthForm('forgot-sent');
 };
 document.getElementById('forgot-email').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('forgot-btn').click();});
-document.getElementById('go-register').onclick=()=>{hideEl('login-form');showEl('register-form');};
-document.getElementById('go-login').onclick=()=>{hideEl('register-form');showEl('login-form');};
-document.getElementById('pending-back').onclick=()=>{hideEl('pending-screen');showEl('auth-screen');};
+document.getElementById('go-register').onclick=()=>showAuthForm('register-form');
+document.getElementById('go-login').onclick=()=>showAuthForm('login-form');
+document.getElementById('pending-back').onclick=async()=>{ await signOut(auth); showScreen('auth-screen'); showAuthForm('login-form'); };
 
 document.getElementById('login-btn').onclick=async()=>{
   ['login-email-err','login-pass-err'].forEach(clearErr);
   const email=getVal('login-email'),pw=getVal('login-password');
   if(!email.includes('@')){showErr('login-email-err','Enter a valid email.');return;}
-  if(pw.length<6){showErr('login-pass-err','Password must be at least 6 characters.');return;}
+  if(!pw){showErr('login-pass-err','Enter your password.');return;}
   const btn=document.getElementById('login-btn');btn.disabled=true;btn.textContent='Signing in…';
-  const users=await fbGet('users');const key=sanKey(email);const u=users?.[key];
-  if(!u){showErr('login-email-err','No account found.');btn.disabled=false;btn.textContent='Sign In';return;}
-  if(u.password!==hashPw(pw)){showErr('login-pass-err','Incorrect password.');btn.disabled=false;btn.textContent='Sign In';return;}
-  if(u.status==='pending'){hideEl('auth-screen');showEl('pending-screen');btn.disabled=false;btn.textContent='Sign In';return;}
-  if(u.status==='rejected'){showErr('login-email-err','Your account was not approved.');btn.disabled=false;btn.textContent='Sign In';return;}
-  // Ensure role is always explicitly set
-  if(!u.role) u.role='member';
-  allUsers=users;await signInUser(u);
+  try{
+    const cred = await signInWithEmailAndPassword(auth, email, pw);
+    await handleAuthUser(cred.user);
+  }catch(e){
+    const code = e && e.code;
+    if(code==='auth/invalid-credential'||code==='auth/wrong-password'||code==='auth/user-not-found'||code==='auth/invalid-login-credentials'){
+      showErr('login-pass-err','Email or password not recognised. Joined before 18 December 2026? Set your new password first, using the link below.');
+    } else showErr('login-pass-err', authMsg(e));
+  }
+  btn.disabled=false;btn.textContent='Sign In';
 };
+
+async function createLogin({ email, pw, name, btn, label, errEmail, errPass }){
+  btn.disabled=true; btn.textContent='Setting up…';
+  try{
+    const cred = await createUserWithEmailAndPassword(auth, email, pw);
+    if(name){ try{ await updateProfile(cred.user, { displayName: name }); }catch{} }
+    await sendEmailVerification(cred.user);
+    showVerifyScreen(cred.user);
+  }catch(e){
+    if(e && e.code==='auth/email-already-in-use') showErr(errEmail,'This email already has a password. Sign in, or use Forgotten password to reset it.');
+    else if(e && e.code==='auth/invalid-email') showErr(errEmail,'Enter a valid email.');
+    else showErr(errPass, authMsg(e));
+  }
+  btn.disabled=false; btn.textContent=label;
+}
 
 document.getElementById('register-btn').onclick=async()=>{
   ['reg-name-err','reg-email-err','reg-pass-err','reg-confirm-err'].forEach(clearErr);
@@ -1076,27 +1147,91 @@ document.getElementById('register-btn').onclick=async()=>{
   let ok=true;
   if(!name){showErr('reg-name-err','Name is required.');ok=false;}
   if(!email.includes('@')){showErr('reg-email-err','Enter a valid email.');ok=false;}
-  if(pw.length<6){showErr('reg-pass-err','Password must be at least 6 characters.');ok=false;}
+  if(pw.length<PW_MIN){showErr('reg-pass-err',`Password must be at least ${PW_MIN} characters.`);ok=false;}
   if(pw!==confirm){showErr('reg-confirm-err','Passwords do not match.');ok=false;}
   if(!ok) return;
-  const btn=document.getElementById('register-btn');btn.disabled=true;btn.textContent='Creating account…';
-  const key=sanKey(email);const users=await fbGet('users')||{};
-  if(users[key]){showErr('reg-email-err','An account with this email already exists.');btn.disabled=false;btn.textContent='Create Account';return;}
-  const isAdmin=email.toLowerCase()===ADMIN_EMAIL.toLowerCase();
-  const newUser={id:uid(),name,email:email.toLowerCase(),password:hashPw(pw),title:isAdmin?'Administrator':'',status:isAdmin?'approved':'pending',role:isAdmin?'admin':'member',joinedAt:Date.now(),labels:[],emailUpdates:false};
-  await fbSet(`users/${key}`,newUser);
-  if(isAdmin){allUsers={...users,[key]:newUser};await signInUser(newUser);}
-  else{btn.disabled=false;btn.textContent='Create Account';hideEl('auth-screen');showEl('pending-screen');}
+  await createLogin({ email, pw, name, btn:document.getElementById('register-btn'), label:'Create Account', errEmail:'reg-email-err', errPass:'reg-pass-err' });
 };
+
+document.getElementById('setup-btn').onclick=async()=>{
+  ['setup-email-err','setup-pass-err','setup-confirm-err'].forEach(clearErr);
+  const email=getVal('setup-email'),pw=getVal('setup-password'),confirm=getVal('setup-confirm');
+  let ok=true;
+  if(!email.includes('@')){showErr('setup-email-err','Enter a valid email.');ok=false;}
+  if(pw.length<PW_MIN){showErr('setup-pass-err',`Password must be at least ${PW_MIN} characters.`);ok=false;}
+  if(pw!==confirm){showErr('setup-confirm-err','Passwords do not match.');ok=false;}
+  if(!ok) return;
+  await createLogin({ email, pw, name:'', btn:document.getElementById('setup-btn'), label:'Set Password', errEmail:'setup-email-err', errPass:'setup-pass-err' });
+};
+
+function showVerifyScreen(user){
+  document.getElementById('verify-email').textContent = user.email;
+  clearErr('verify-err');
+  showScreen('verify-screen');
+}
+document.getElementById('verify-continue').onclick=async()=>{
+  clearErr('verify-err');
+  const user = auth.currentUser;
+  if(!user){ showScreen('auth-screen'); showAuthForm('login-form'); return; }
+  const btn=document.getElementById('verify-continue'); btn.disabled=true; btn.textContent='Checking…';
+  try{
+    await user.reload();
+    if(!auth.currentUser.emailVerified){ showErr('verify-err','Not confirmed yet. Click the link in the email first.'); }
+    else { await auth.currentUser.getIdToken(true); await handleAuthUser(auth.currentUser); }
+  }catch(e){ showErr('verify-err', authMsg(e)); }
+  btn.disabled=false; btn.textContent='Continue';
+};
+document.getElementById('verify-resend').onclick=async()=>{
+  clearErr('verify-err');
+  const btn=document.getElementById('verify-resend');
+  try{ await sendEmailVerification(auth.currentUser); btn.textContent='Sent — check your inbox'; }
+  catch(e){ showErr('verify-err', authMsg(e)); }
+};
+document.getElementById('verify-back').onclick=async()=>{ await signOut(auth); showScreen('auth-screen'); showAuthForm('login-form'); };
+
+// Decides where a signed-in Firebase user goes: confirm email, awaiting approval, or the community.
+let handlingUid = null;
+async function handleAuthUser(user){
+  if(!user) return;
+  if(!user.emailVerified){ showVerifyScreen(user); return; }
+  if(currentUser && currentUser.email===user.email.toLowerCase()){ showScreen('app-screen'); return; }
+  if(handlingUid===user.uid) return;
+  handlingUid = user.uid;
+  try{
+    const key = sanKey(user.email);
+    let rec = await fbGet('users/'+key);
+    if(!rec){
+      rec = { id:uid(), name:(user.displayName||'').trim()||user.email.split('@')[0], email:user.email.toLowerCase(),
+              title:'', status:'pending', role:'member', joinedAt:Date.now(), emailUpdates:false };
+      await fbSet('users/'+key, rec);
+    }
+    if(rec.password){ try{ await fbUpdate('users/'+key, { password:null }); }catch{} delete rec.password; }
+    if(rec.status==='pending'){ showScreen('pending-screen'); return; }
+    if(rec.status==='rejected'){
+      await signOut(auth);
+      showScreen('auth-screen'); showAuthForm('login-form');
+      showErr('login-email-err','Your account was not approved.');
+      return;
+    }
+    if(!rec.role) rec.role='member';
+    await signInUser(rec);
+  }catch(e){
+    console.error('Sign-in failed', e);
+    showScreen('auth-screen'); showAuthForm('login-form');
+    showErr('login-pass-err','We could not load your account. Please try again.');
+  }finally{ handlingUid = null; }
+}
 
 ['login-email','login-password'].forEach(id=>{document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('login-btn').click();});});
 ['reg-name','reg-email','reg-password','reg-confirm'].forEach(id=>{document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('register-btn').click();});});
+['setup-email','setup-password','setup-confirm'].forEach(id=>{document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('setup-btn').click();});});
 
 async function signInUser(user){
-  currentUser=user;saveSession(user.email);
+  currentUser={...user, points:(allProfiles[user.id]&&allProfiles[user.id].points)||0};
+  user=currentUser;
   hideEl('guest-btns'); showEl('member-btns');
   hideEl('guest-join-prompt'); showEl('composer');
-  hideEl('auth-screen'); showEl('app-screen'); showEl('feed-view'); hideEl('mod-view');
+  showScreen('app-screen'); showView('feed-view');
   // Stats bar — hide guest nudge, show profile
   const statsGuest = document.getElementById('stats-guest');
   const statsProfile = document.getElementById('stats-profile');
@@ -1114,7 +1249,7 @@ async function signInUser(user){
   // Keep hidden topbar-avatar for openAvatarModal target
   const av=document.getElementById('topbar-avatar');
   if(av){ av.textContent=initials(user.name); av.style.background=avBg(user.name); }
-  if(canMod(user)){showEl('mod-btn');document.getElementById('mod-btn').onclick=openMod;}
+  if(canMod(user)){showEl('mod-btn');document.getElementById('mod-btn').onclick=openMod;startModListeners();}
   const ca=document.getElementById('composer-avatar');
   if(ca){ ca.textContent=initials(user.name); ca.style.background=avBg(user.name); }
   document.getElementById('composer-text').placeholder=`What's on your mind, ${user.name.split(' ')[0]}?`;
@@ -1154,14 +1289,33 @@ document.getElementById('push-prompt-enable').onclick = () => {
 document.getElementById('delete-account-btn').onclick=async()=>{
   const ok = await inlineConfirm('Delete Account', 'This permanently deletes your account. Your existing posts and comments will stay up, shown as from a deleted member. This can\'t be undone.');
   if(!ok || !currentUser) return;
-  const key = Object.keys(allUsers).find(k => allUsers[k].id === currentUser.id);
-  if(key){ await fbRemove(`users/${key}`); await fbRemove(`passwordResets/${key}`); }
+  const key = myKey();
+  try{
+    await fbRemove(`profiles/${currentUser.id}`);
+    await fbRemove(`users/${key}`);
+    if(auth.currentUser) await deleteUser(auth.currentUser);
+  }catch(e){
+    if(e && e.code==='auth/requires-recent-login'){
+      await inlineConfirm('Sign in again', 'Your profile has been removed. To finish deleting your login, sign out, sign back in, and press Delete my account once more.');
+      return;
+    }
+    await inlineConfirm('Something went wrong', 'Your account could not be deleted. Please try again, or email hello@dwcmagazine.com.');
+    return;
+  }
   document.getElementById('avatar-modal').classList.add('hidden');
   document.getElementById('signout-btn').click();
 };
 
-document.getElementById('signout-btn').onclick=()=>{
-  currentUser=null; saveSession('');
+document.getElementById('signout-btn').onclick=async()=>{
+  try{ await signOut(auth); }catch{}
+  resetToGuest();
+  showScreen('app-screen');
+};
+
+function resetToGuest(){
+  if(!currentUser) return;
+  currentUser=null;
+  stopModListeners(); allUsers={}; allActivity={};
   setVal('login-email',''); setVal('login-password','');
   hideEl('member-btns'); showEl('guest-btns');
   hideEl('composer'); showEl('guest-join-prompt');
@@ -1237,8 +1391,11 @@ document.getElementById('avatar-url-input').addEventListener('input', ()=>{
 });
 document.getElementById('avatar-save').onclick=async()=>{
   const url=document.getElementById('avatar-url-input').value.trim();
-  const key=sanKey(currentUser.email);
-  await fbUpdate(`users/${key}`,{photo:url});
+  const key=myKey();
+  try{
+    await fbUpdate(`users/${key}`,{photo:url});
+    if(allProfiles[currentUser.id]) await fbUpdate(`profiles/${currentUser.id}`,{photo:url});
+  }catch(e){ alert('Your photo could not be saved. Please try again.'); return; }
   currentUser={...currentUser,photo:url};
   // Update stats avatar
   const sa=document.getElementById('stats-avatar');
@@ -1288,9 +1445,8 @@ function runSearch(q){
       || (p.tag&&p.tag.toLowerCase().includes(q));
   }).sort((a,b)=>b.ts-a.ts).slice(0,5);
 
-  const matchedMembers = Object.values(allUsers).filter(u=>
-    u.status==='approved' &&
-    ((u.name&&u.name.toLowerCase().includes(q)) || (u.title&&u.title.toLowerCase().includes(q)))
+  const matchedMembers = Object.values(allProfiles).filter(u=>
+    (u.name&&u.name.toLowerCase().includes(q)) || (u.title&&u.title.toLowerCase().includes(q))
   ).slice(0,4);
 
   if(!matchedPosts.length && !matchedMembers.length){
@@ -1430,7 +1586,7 @@ composerSubmit.onclick=async()=>{
 };
 
 // ── Feed ──────────────────────────────────────────────────────
-const getAuthor = id => Object.values(allUsers).find(u=>u.id===id)||{name:'Deleted Member',title:'',labels:[],photo:''};
+const getAuthor = id => allProfiles[id]||{name:'Deleted Member',title:'',labels:[],photo:''};
 
 function renderFeed(){
   const container=document.getElementById('posts-container');
@@ -1544,7 +1700,7 @@ function renderFilterBar(tags){
 
 function getReactorNames(post, key){
   const ids = post.reactions&&post.reactions[key]?Object.values(post.reactions[key]):[];
-  return ids.map(id=>{ const u=Object.values(allUsers).find(u=>u.id===id); return u?u.name:'Someone'; });
+  return ids.map(id=>{ const u=allProfiles[id]; return u?u.name:'Someone'; });
 }
 
 function renderReactions(post){
@@ -1750,8 +1906,7 @@ function setupPostEvents(){
 function updateModBadge(){
   const pu=Object.values(allUsers).filter(u=>u.status==='pending').length;
   const pp=Object.values(allPosts).filter(p=>p.status==='pending').length;
-  const pr=Object.values(allResets).filter(r=>r.status==='pending').length;
-  const total=pu+pp+pr;
+  const total=pu+pp;
   const badge=document.getElementById('mod-count');
   if(total>0){badge.textContent=total;showEl('mod-count');}else hideEl('mod-count');
 }
@@ -1918,16 +2073,62 @@ document.getElementById('freebies-back').onclick = () => {
   document.getElementById('topbar-section').textContent='Community';
 };
 
-function renderModDashboard(){renderPendingUsers();renderPendingPosts();renderPasswordResets();renderAllMembers();renderActivity();updateTabCounts();}
+function renderModDashboard(){renderSecurityUpgrade();renderPendingUsers();renderPendingPosts();renderAllMembers();renderActivity();updateTabCounts();}
+
+// One-off clean-up after the move to Firebase Authentication. Admin only. Safe to run again.
+function upgradeCounts(){
+  const users = Object.values(allUsers);
+  return {
+    hashes:   users.filter(u=>u&&u.password).length,
+    profiles: users.filter(u=>u&&u.status==='approved'&&u.id&&!allProfiles[u.id]).length,
+    resets:   resetsExist ? 1 : 0
+  };
+}
+let resetsExist = false;
+async function renderSecurityUpgrade(){
+  const box=document.getElementById('security-upgrade');
+  if(!box) return;
+  if(!currentUser||currentUser.role!=='admin'){ box.innerHTML=''; return; }
+  try{ resetsExist = !!(await fbGet('passwordResets')); }catch{ resetsExist = false; }
+  const c=upgradeCounts();
+  if(!c.hashes && !c.profiles && !c.resets){ box.innerHTML=''; return; }
+  box.innerHTML=`<div class="mod-card" style="border-color:var(--plum);">
+    <div class="mod-name" style="margin-bottom:6px;">Finish the security upgrade</div>
+    <p style="font-size:13px;color:var(--mid);line-height:1.6;margin-bottom:12px;">This copies each approved member&rsquo;s public details (name, title, labels, photo, points) into the new public profiles, deletes ${c.hashes} old password hash${c.hashes===1?'':'es'}, and clears the old password-reset records. Publish the new database rules first, then run this straight away. It is safe to run again.</p>
+    <button class="btn btn-primary btn-sm" id="run-upgrade">Run upgrade</button>
+    <span id="upgrade-status" style="font-size:12px;color:var(--ghost);margin-left:10px;"></span>
+  </div>`;
+  document.getElementById('run-upgrade').onclick=runSecurityUpgrade;
+}
+async function runSecurityUpgrade(){
+  const btn=document.getElementById('run-upgrade'); const st=document.getElementById('upgrade-status');
+  btn.disabled=true; st.textContent='Working…';
+  try{
+    const users = await fbGet('users') || {};
+    const changes = {};
+    for(const [key,u] of Object.entries(users)){
+      if(!u) continue;
+      if(u.password) changes[`users/${key}/password`] = null;
+      if(u.status==='approved' && u.id){
+        const existing = allProfiles[u.id] || {};
+        changes[`profiles/${u.id}`] = { ...profileFields(u), points: Math.max(u.points||0, existing.points||0) };
+      }
+    }
+    changes['passwordResets'] = null;
+    await update(ref(db), changes);
+    st.textContent='Done.'; st.style.color='#2e7d52';
+    setTimeout(renderSecurityUpgrade, 1200);
+  }catch(e){
+    console.error(e); st.textContent=(e&&String(e.message||e).includes('PERMISSION_DENIED'))?'Refused — publish the new database rules first, then run this again. Nothing was changed.':'Failed — nothing was changed. Try again.'; st.style.color='#c0392b'; btn.disabled=false;
+  }
+}
 
 function updateTabCounts(){
   const pu=Object.values(allUsers).filter(u=>u.status==='pending').length;
   const pp=Object.values(allPosts).filter(p=>p.status==='pending').length;
-  const pr=Object.values(allResets).filter(r=>r.status==='pending').length;
-  const uc=document.getElementById('tab-users-count');const pc=document.getElementById('tab-posts-count');const rc=document.getElementById('tab-resets-count');
+  const uc=document.getElementById('tab-users-count');const pc=document.getElementById('tab-posts-count');
   if(pu>0){uc.textContent=pu;showEl('tab-users-count');}else hideEl('tab-users-count');
   if(pp>0){pc.textContent=pp;showEl('tab-posts-count');}else hideEl('tab-posts-count');
-  if(pr>0){rc.textContent=pr;showEl('tab-resets-count');}else hideEl('tab-resets-count');
 }
 
 function renderPendingUsers(){
@@ -1943,7 +2144,7 @@ function renderPendingUsers(){
         <button class="btn btn-reject btn-sm" data-action="reject-user" data-key="${sanKey(u.email)}">Reject<\/button>
       <\/div>
     <\/div>`).join('');
-  container.querySelectorAll('[data-action]').forEach(btn=>{btn.onclick=async()=>{const key=btn.dataset.key;if(btn.dataset.action==='approve-user'){const title=document.getElementById(`title-${key}`)?.value.trim();if(!title){alert('Please assign a title before approving.');return;}await fbUpdate(`users/${key}`,{status:'approved',title});const uData=await fbGet('users/'+key);const aid=uid();await fbSet('activity/'+aid,{id:aid,type:'joined',detail:'Joined the community',userId:key,userName:uData?.name||'Member',ts:Date.now()});}else{await fbUpdate(`users/${key}`,{status:'rejected'});}renderModDashboard();};});
+  container.querySelectorAll('[data-action]').forEach(btn=>{btn.onclick=async()=>{const key=btn.dataset.key;if(btn.dataset.action==='approve-user'){const title=document.getElementById(`title-${key}`)?.value.trim();if(!title){alert('Please assign a title before approving.');return;}await fbUpdate(`users/${key}`,{status:'approved',title});const uData=await fbGet('users/'+key);if(uData&&uData.id) await fbSet(`profiles/${uData.id}`,{...profileFields(uData),points:uData.points||0});const aid=uid();await fbSet('activity/'+aid,{id:aid,type:'joined',detail:'Joined the community',userId:key,userName:uData?.name||'Member',ts:Date.now()});}else{await fbUpdate(`users/${key}`,{status:'rejected'});}renderModDashboard();};});
 }
 
 function renderPendingPosts(){
@@ -1961,44 +2162,6 @@ function renderPendingPosts(){
     }
     renderModDashboard();
   };});
-}
-
-function renderPasswordResets(){
-  const container=document.getElementById('tab-password-resets');
-  const pending=Object.values(allResets).filter(r=>r.status==='pending').sort((a,b)=>a.requestedAt-b.requestedAt);
-  if(pending.length===0){container.innerHTML=`<div class="empty-state"><p>No password reset requests.<\/p><\/div>`;return;}
-  container.innerHTML=pending.map(r=>`
-    <div class="mod-card">
-      <div class="mod-card-header">
-        ${avHTML(r.name||'?',44)}
-        <div>
-          <div class="mod-name">${esc(r.name)}<\/div>
-          <div class="mod-email">${esc(r.email)}<\/div>
-          <div class="mod-registered">Requested ${timeAgo(r.requestedAt)}<\/div>
-        <\/div>
-      <\/div>
-      <div class="title-row">
-        <input class="title-input" type="text" placeholder="Enter a temporary password for this member" id="tmppw-${sanKey(r.email)}"/>
-        <button class="btn btn-approve btn-sm" data-action="resolve-reset" data-key="${sanKey(r.email)}" data-name="${esc(r.name)}">Set &amp; Resolve<\/button>
-        <button class="btn btn-reject btn-sm" data-action="dismiss-reset" data-key="${sanKey(r.email)}">Dismiss<\/button>
-      <\/div>
-      <p style="font-size:11px;color:var(--ghost);margin-top:8px;">Once you set a temporary password, share it with the member privately. They should sign in and change it immediately.<\/p>
-    <\/div>`).join('');
-  container.querySelectorAll('[data-action]').forEach(btn=>{
-    btn.onclick=async()=>{
-      const key=btn.dataset.key;
-      if(btn.dataset.action==='resolve-reset'){
-        const tmp=document.getElementById(`tmppw-${key}`)?.value.trim();
-        if(!tmp||tmp.length<6){alert('Please enter a temporary password of at least 6 characters.');return;}
-        await fbUpdate(`users/${key}`,{password:hashPw(tmp)});
-        await fbUpdate(`passwordResets/${key}`,{status:'resolved',resolvedAt:Date.now(),tempPassword:tmp});
-        alert(`Done. Share this temporary password with ${btn.dataset.name}: "${tmp}"\n\nThey should change it immediately after signing in.`);
-      } else {
-        await fbUpdate(`passwordResets/${key}`,{status:'dismissed'});
-      }
-      renderModDashboard();
-    };
-  });
 }
 
 const ACTIVITY_ICONS = { post:'📝', comment:'💬', reply:'↩️', reaction:'', approved:'✅', joined:'👋' };
@@ -2062,7 +2225,7 @@ function renderMemberList(){
         ${(u.labels&&u.labels.length)?`<div class="member-labels-row">${labelBadgesHTML(u.labels)}<\/div>`:''}
       <\/div>
       ${u.title?`<span class="title-badge">${esc(u.title)}<\/span>`:''}
-      ${(u.points&&u.points>0)?`<span style="font-size:11px;color:var(--gold);font-family:'DM Sans',sans-serif;white-space:nowrap;">★ ${u.points}<\/span>`:''}
+      ${(allProfiles[u.id]&&allProfiles[u.id].points>0)?`<span style="font-size:11px;color:var(--gold);font-family:'DM Sans',sans-serif;white-space:nowrap;">★ ${allProfiles[u.id].points}<\/span>`:''}
       <span class="status-badge status-${u.role==='moderator'?'moderator':u.status}">${u.role==='moderator'?'Moderator':u.status}<\/span>
       ${u.status==='approved'&&u.role!=='admin'?`
         <button class="btn btn-sm ${u.role==='moderator'?'btn-reject':'btn-approve'}" data-action="toggle-mod" data-key="${sanKey(u.email)}" data-current-role="${u.role}">${u.role==='moderator'?'Remove Mod':'Make Mod'}<\/button>
@@ -2094,7 +2257,7 @@ function renderMemberList(){
         const userId=btn.dataset.id;
         const postsToRemove=Object.values(allPosts).filter(p=>p.authorId===userId);
         for(const p of postsToRemove){ await fbRemove(`posts/${p.id}`); }
-        await fbRemove(`passwordResets/${key}`);
+        if(userId) await fbRemove(`profiles/${userId}`);
         await fbRemove(`users/${key}`);
         renderModDashboard();
       }
@@ -2159,6 +2322,8 @@ document.getElementById('labels-save').onclick=async()=>{
   if(!labelsTarget)return;
   const checked=[...document.querySelectorAll('#labels-checkboxes input:checked')].map(i=>i.value);
   await fbUpdate(`users/${labelsTarget}`,{labels:checked});
+  const lu=allUsers[labelsTarget];
+  if(lu&&lu.id&&allProfiles[lu.id]) await fbUpdate(`profiles/${lu.id}`,{labels:checked});
   hideEl('labels-modal');labelsTarget=null;renderModDashboard();
 };
 
@@ -2169,7 +2334,6 @@ document.querySelectorAll('.tab-btn').forEach(btn=>{
     const tab=btn.dataset.tab;
     document.getElementById('tab-pending-users').classList.toggle('hidden',tab!=='pending-users');
     document.getElementById('tab-pending-posts').classList.toggle('hidden',tab!=='pending-posts');
-    document.getElementById('tab-password-resets').classList.toggle('hidden',tab!=='password-resets');
     document.getElementById('tab-all-members').classList.toggle('hidden',tab!=='all-members');
     document.getElementById('tab-activity').classList.toggle('hidden',tab!=='activity');
     if(tab==='activity') renderActivity();
@@ -2178,25 +2342,16 @@ document.querySelectorAll('.tab-btn').forEach(btn=>{
 
 async function boot() {
   hideEl('loading-screen');
-  hideEl('auth-screen');
-  showEl('app-screen');
-  showEl('feed-view');
+  showScreen('app-screen');
+  showView('feed-view');
   showGuestUI();
   startPublicListeners();
   startPresence();
-  const email = loadSession();
-  if(email){
-    const users = await fbGet('users');
-    if(users){
-      allUsers = users;
-      const u = users[sanKey(email)];
-      if(u && u.status === 'approved'){
-        if(!u.role) u.role = 'member';
-        await signInUser(u);
-        return;
-      }
-    }
-  }
+  onAuthStateChanged(auth, user => {
+    if(!user){ resetToGuest(); return; }
+    // Restores a returning member's session. Sign-in and sign-up call handleAuthUser themselves.
+    if(!currentUser && user.emailVerified) handleAuthUser(user);
+  });
 }
 
 function showGuestUI(){
@@ -2210,28 +2365,31 @@ function startPublicListeners(){
     renderFeed();
     if(currentUser&&canMod(currentUser)) updateModBadge();
   });
-  onValue(ref(db,'users'),snap=>{
-    allUsers=snap.exists()?snap.val():{};
+  onValue(ref(db,'profiles'),snap=>{
+    allProfiles=snap.exists()?snap.val():{};
     updateMemberCount();
-    if(currentUser&&canMod(currentUser)) updateModBadge();
-    // Refresh current user points in stats bar
+    renderFeed();
     if(currentUser){
-      const key = Object.keys(allUsers).find(k=>allUsers[k].id===currentUser.id);
-      if(key){
-        currentUser.points = allUsers[key].points||0;
-        const sp = document.getElementById('stats-points');
-        if(sp) sp.textContent = currentUser.points > 0 ? '★ '+currentUser.points+' pts' : '';
-      }
+      const pts=(allProfiles[currentUser.id]&&allProfiles[currentUser.id].points)||0;
+      currentUser.points=pts;
+      const sp=document.getElementById('stats-points');
+      if(sp) sp.textContent = pts > 0 ? '★ '+pts+' pts' : '';
     }
   });
-  onValue(ref(db,'passwordResets'),snap=>{
-    allResets=snap.exists()?snap.val():{};
-    if(currentUser&&canMod(currentUser)) updateModBadge();
-  });
-  onValue(ref(db,'activity'),snap=>{
-    allActivity=snap.exists()?snap.val():{};
-  });
 }
+
+// Moderator-only data. Attached after a moderator signs in, removed on sign-out.
+function startModListeners(){
+  stopModListeners();
+  modUnsubs.push(onValue(ref(db,'users'),snap=>{
+    allUsers=snap.exists()?snap.val():{};
+    updateModBadge();
+  },()=>{}));
+  modUnsubs.push(onValue(ref(db,'activity'),snap=>{
+    allActivity=snap.exists()?snap.val():{};
+  },()=>{}));
+}
+function stopModListeners(){ modUnsubs.forEach(u=>{ try{u();}catch{} }); modUnsubs=[]; }
 
 
 setupPostEvents();
